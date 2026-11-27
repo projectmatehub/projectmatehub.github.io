@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Student Project Hub – Mini & Final Year Projects</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f1f6ff;--surface:#fff;--ink:#12204a;--muted:#4f5f86;--line:#c9d8f5;
+  --accent:#0a74ff;--accent2:#7c3aed;--glow:rgba(10,116,255,.18);--glow2:rgba(124,58,237,.14);
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#080e2e;--surface:#111a4d;--ink:#eef3ff;--muted:#a9b8e6;--line:#2a3d9a;
+  --accent:#33d6ff;--accent2:#9b6bff;--glow:rgba(51,214,255,.22);--glow2:rgba(155,107,255,.22)}}
+:root[data-theme="dark"]{--bg:#080e2e;--surface:#111a4d;--ink:#eef3ff;--muted:#a9b8e6;--line:#2a3d9a;--accent:#33d6ff;--accent2:#9b6bff;--glow:rgba(51,214,255,.22);--glow2:rgba(155,107,255,.22)}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "DM Sans",system-ui,sans-serif;
+  background-image:radial-gradient(50rem 28rem at 85% -5%,var(--glow),transparent 60%),radial-gradient(40rem 26rem at -10% 35%,var(--glow2),transparent 60%)}
+h1,h2,h3{font-family:"Bricolage Grotesque","DM Sans",system-ui,sans-serif;line-height:1.08;margin:0}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{max-width:960px;margin:0 auto;padding:0 22px}
+section{padding:48px 0}
+h2{font-size:clamp(1.9rem,6vw,2.8rem);font-weight:800;margin-bottom:12px}
+.muted,.lead{color:var(--muted)}
+.lead{max-width:56ch;margin:0 0 28px}
+.hero{padding:48px 0 30px}
+.hero h1{font-size:clamp(3rem,13vw,6.5rem);font-weight:800;font-style:italic;letter-spacing:-.02em}
+.hero h1 span{display:block;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding-right:.1em}
+.hero p{font-size:1.2rem;max-width:36ch;margin:22px 0 28px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 24px;border-radius:999px;font:700 1rem "DM Sans",sans-serif;text-decoration:none;cursor:pointer;
+  background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;border:2px solid transparent;box-shadow:0 8px 24px var(--glow)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--accent);box-shadow:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:30px 0 0;padding:0}
+.chips li{list-style:none;border:1px solid var(--accent);background:var(--glow);border-radius:999px;padding:6px 14px;font-size:.95rem;font-weight:500}
+
+.work{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.card{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 10px 30px var(--glow);transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-4px);border-color:var(--accent)}
+.card:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.thumb{height:140px;display:grid;place-items:center;font:800 2.6rem "Bricolage Grotesque",sans-serif;color:#fff}
+.card .body{padding:18px 20px 22px}
+.tag{display:inline-block;font-size:.85rem;font-weight:700;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:2px 10px;margin-bottom:10px}
+.card h3{font-size:1.3rem;margin-bottom:6px}
+.card p{margin:0 0 10px;color:var(--muted);font-size:.97rem}
+.open{font-weight:700;color:var(--accent)}
+
+.contact{background:linear-gradient(135deg,var(--glow),var(--glow2)),var(--surface);border:2px solid var(--accent);border-radius:24px;padding:36px 26px;text-align:center}
+.contact .btns{justify-content:center;margin-top:20px}
+footer{padding:28px 0 96px;text-align:center;color:var(--muted);font-size:.95rem}
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line);display:flex;justify-content:center}
+.sticky .btn{width:100%;max-width:420px}
+
+/* app window */
+dialog{border:1px solid var(--accent);background:var(--surface);color:var(--ink);border-radius:22px;padding:0;width:calc(100% - 20px);max-width:760px;height:92vh;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:rgba(3,8,30,.75)}
+.dhead{position:relative;padding:18px 62px 16px 20px;color:#fff;flex:none}
+.dhead h3{font-size:1.5rem}
+.dhead small{opacity:.92;font-size:.9rem}
+.x{position:absolute;top:10px;right:10px;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.28);color:#fff;font-size:1.4rem;cursor:pointer}
+#app{padding:18px 20px;overflow:auto;flex:1}
+.dfoot{flex:none;padding:12px 20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:.92rem;color:var(--muted)}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 13px;width:100%}
+textarea{resize:vertical}
+.row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:14px}
+.btn.sm{padding:8px 16px;font-size:.92rem}
+.big{font:800 2.2rem "Bricolage Grotesque",sans-serif;margin:6px 0 10px}
+.big small{font:400 1rem "DM Sans",sans-serif;color:var(--muted)}
+.bar{position:relative;display:flex;justify-content:space-between;padding:6px 12px;margin:6px 0;border-radius:8px;background:var(--bg);overflow:hidden}
+.bar i{position:absolute;left:0;top:0;bottom:0;background:var(--glow)}
+.bar span,.bar b{position:relative}
+.item{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.item span{flex:1}.item small{color:var(--muted)}
+.x2{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:8px;padding:4px 10px;cursor:pointer;font:inherit}
+.scroll{overflow-x:auto;margin-top:12px}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+.login{max-width:320px;margin:30px auto;display:grid;gap:12px;text-align:center}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin:14px 0}
+.prod{border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center;background:var(--bg)}
+.prod div{font-size:2.2rem}.prod b{display:block}
+.cart{border:2px solid var(--accent);border-radius:14px;padding:12px 14px}
+.ok{text-align:center;padding:40px 10px;display:grid;gap:12px;justify-items:center}
+.meter{height:12px;border-radius:99px;background:var(--bg);border:1px solid var(--line);overflow:hidden;margin:10px 0}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,#22c55e,#f59e0b,#ef4444)}
+.verdict{font:800 1.6rem "Bricolage Grotesque",sans-serif}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<header class="hero wrap">
+  <h1>Student<span>Project Hub</span></h1>
+  <p>Help with your mini or final year project, from idea to report and presentation.</p>
+  <div class="btns">
+    <a class="btn" id="dm1" href="#" target="_blank" rel="noopener">Send us a DM</a>
+    <a class="btn ghost" href="#work">Try our projects</a>
+  </div>
+  <ul class="chips"><li>Python</li><li>Java</li><li>Web</li><li>AI &amp; ML</li><li>Reports</li><li>PPT</li></ul>
+</header>
+
+<section id="work"><div class="wrap">
+  <h2>Try our projects</h2>
+  <p class="lead">Tap a project to open it and use it, just like the one you would submit.</p>
+  <div class="work" id="grid"></div>
+</div></section>
+
+<section><div class="wrap"><div class="contact">
+  <h2>Need help with your project?</h2>
+  <p class="lead" style="margin:10px auto 0">Innovative ideas, complete documentation and on-time support. Message us your topic and deadline.</p>
+  <div class="btns"><a class="btn" id="dm2" href="#" target="_blank" rel="noopener">DM on Instagram</a>
+  <a class="btn ghost" id="wa" href="#" target="_blank" rel="noopener" hidden>WhatsApp</a>
+  <a class="btn ghost" href="mailto:projectdev8526@gmail.com">Email us</a></div>
+</div></div></section>
+</main>
+<footer class="wrap">Student Project Hub · Affordable · Reliable · Student Friendly</footer>
+<div class="sticky"><a class="btn" id="dm3" href="#" target="_blank" rel="noopener">DM now</a></div>
+
+<dialog id="dlg" aria-labelledby="dt">
+  <div class="dhead" id="dh"><button class="x" id="close" aria-label="Close">×</button><h3 id="dt"></h3><small id="ds"></small></div>
+  <div id="app"></div>
+  <div class="dfoot"><span>Browser demo of the project.</span><a class="btn sm" id="dm4" href="#" target="_blank" rel="noopener">Get this project</a></div>
+</dialog>
+
+<script>
+/* ===== EDIT THESE ===== */
+var INSTAGRAM_USERNAME = "project_mate_hub"; // without @
+var WHATSAPP_NUMBER = "918885901148";        // country code 91 + number
+
+var $=function(s,r){return (r||document).querySelector(s)};
+var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+function load(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+var ig="https://ig.me/m/"+INSTAGRAM_USERNAME;
+["dm1","dm2","dm3","dm4"].forEach(function(i){$("#"+i).href=ig});
+if(WHATSAPP_NUMBER){var w=$("#wa");w.href="https://wa.me/"+WHATSAPP_NUMBER;w.hidden=false}
+
+/* ===== 1. EXPENSE TRACKER (Python + Tkinter + SQLite) ===== */
+function expense(r){
+  var d=load("ph_exp",[{t:"Groceries",a:1250,c:"Food"},{t:"Bus pass",a:480,c:"Travel"}]);
+  r.innerHTML='<div class="row2"><input id="t" placeholder="Spent on"><input id="a" type="number" min="1" placeholder="Amount ₹"><select id="c"><option>Food</option><option>Travel</option><option>Study</option><option>Fun</option><option>Other</option></select><button class="btn sm" id="add">Add</button></div><div id="sum"></div><div id="ls"></div>';
+  function draw(){
+    save("ph_exp",d);
+    var tot=d.reduce(function(s,x){return s+x.a},0),by={};
+    d.forEach(function(x){by[x.c]=(by[x.c]||0)+x.a});
+    $("#sum",r).innerHTML='<div class="big">₹'+tot.toLocaleString("en-IN")+'<small> total spent</small></div>'+
+      Object.keys(by).map(function(k){return '<div class="bar"><i style="width:'+(tot?by[k]/tot*100:0)+'%"></i><span>'+k+'</span><b>₹'+by[k]+'</b></div>'}).join("");
+    $("#ls",r).innerHTML=d.map(function(x,i){return '<div class="item"><span>'+esc(x.t)+' <small>'+x.c+'</small></span><b>₹'+x.a+'</b><button class="x2" data-i="'+i+'" aria-label="Delete">✕</button></div>'}).join("")||'<p class="muted">No expenses yet. Add your first one above.</p>';
+  }
+  $("#add",r).onclick=function(){
+    var t=$("#t",r).value.trim(),a=parseFloat($("#a",r).value);
+    if(!t||!(a>0))return;
+    d.unshift({t:t,a:a,c:$("#c",r).value});$("#t",r).value="";$("#a",r).value="";draw();
+  };
+  $("#ls",r).onclick=function(e){var i=e.target.dataset.i;if(i!=null){d.splice(i,1);draw()}};
+  draw();
+}
+
+/* ===== 2. STUDENT MANAGEMENT SYSTEM (Java + Swing + MySQL) ===== */
+function student(r){
+  var d=load("ph_stu",[{id:101,n:"Anita",c:"B.Tech CSE",m:86},{id:102,n:"Ravi",c:"B.Tech IT",m:72},{id:103,n:"Meena",c:"BCA",m:91}]),edit=0;
+  function login(){
+    r.innerHTML='<div class="login"><h3>Admin login</h3><input id="u" placeholder="Username"><input id="p" type="password" placeholder="Password"><button class="btn" id="go">Login</button><p class="muted" id="msg">Demo login: admin / admin123</p></div>';
+    $("#go",r).onclick=function(){
+      if($("#u",r).value==="admin"&&$("#p",r).value==="admin123")main();
+      else $("#msg",r).textContent="Wrong username or password.";
+    };
+  }
+  function main(){
+    r.innerHTML='<div class="row2"><input id="n" placeholder="Student name"><input id="c" placeholder="Course"><input id="m" type="number" min="0" max="100" placeholder="Marks"><button class="btn sm" id="sv">Add student</button></div><input id="s" placeholder="Search by name or course"><p class="muted" id="st"></p><div class="scroll"><table><thead><tr><th>ID</th><th>Name</th><th>Course</th><th>Marks</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>';
+    function draw(){
+      save("ph_stu",d);
+      var q=$("#s",r).value.toLowerCase();
+      var f=d.filter(function(x){return (x.n+" "+x.c).toLowerCase().indexOf(q)>-1});
+      var avg=d.length?Math.round(d.reduce(function(s,x){return s+x.m},0)/d.length):0;
+      $("#st",r).textContent=d.length+" students · average marks "+avg;
+      $("#tb",r).innerHTML=f.map(function(x){return '<tr><td>'+x.id+'</td><td>'+esc(x.n)+'</td><td>'+esc(x.c)+'</td><td>'+x.m+'</td><td><button class="x2" data-e="'+x.id+'">Edit</button> <button class="x2" data-d="'+x.id+'">Delete</button></td></tr>'}).join("")||'<tr><td colspan="5">No students found.</td></tr>';
+    }
+    $("#sv",r).onclick=function(){
+      var n=$("#n",r).value.trim(),c=$("#c",r).value.trim(),m=parseInt($("#m",r).value,10);
+      if(!n||!c||isNaN(m)||m<0||m>100)return;
+      if(edit){d.forEach(function(x){if(x.id===edit){x.n=n;x.c=c;x.m=m}});edit=0;$("#sv",r).textContent="Add student"}
+      else d.push({id:d.reduce(function(s,x){return Math.max(s,x.id)},100)+1,n:n,c:c,m:m});
+      $("#n",r).value="";$("#c",r).value="";$("#m",r).value="";draw();
+    };
+    $("#s",r).oninput=draw;
+    $("#tb",r).onclick=function(e){
+      var t=e.target;
+      if(t.dataset.d){d=d.filter(function(x){return x.id!=t.dataset.d});draw()}
+      if(t.dataset.e){var x=d.filter(function(y){return y.id==t.dataset.e})[0];edit=x.id;
+        $("#n",r).value=x.n;$("#c",r).value=x.c;$("#m",r).value=x.m;$("#sv",r).textContent="Save changes"}
+    };
+    draw();
+  }
+  login();
+}
+
+/* ===== 3. ONLINE SHOPPING WEBSITE (HTML, CSS, JS) ===== */
+function shop(r){
+  var P=[["🎧","Headphones",1499],["🎒","Backpack",899],["⌚","Smart watch",2299],["📚","Notebook set",249],["🖱️","Wireless mouse",599],["💡","Desk lamp",749]];
+  var cart={};
+  function home(){
+    r.innerHTML='<input id="s" placeholder="Search products"><div class="pgrid" id="pg"></div><div class="cart" id="ct"></div>';
+    function grid(){
+      var q=$("#s",r).value.toLowerCase();
+      $("#pg",r).innerHTML=P.map(function(p,i){return p[1].toLowerCase().indexOf(q)>-1?'<div class="prod"><div>'+p[0]+'</div><b>'+p[1]+'</b><span class="muted">₹'+p[2]+'</span><br><button class="btn sm" data-a="'+i+'" style="margin-top:8px">Add to cart</button></div>':""}).join("")||'<p class="muted">No products match.</p>';
+    }
+    function cartDraw(){
+      var ids=Object.keys(cart).filter(function(i){return cart[i]>0}),tot=0;
+      var rows=ids.map(function(i){tot+=P[i][2]*cart[i];return '<div class="item"><span>'+P[i][0]+' '+P[i][1]+'</span><button class="x2" data-m="'+i+'">−</button><b>'+cart[i]+'</b><button class="x2" data-p="'+i+'">+</button><b>₹'+P[i][2]*cart[i]+'</b></div>'}).join("");
+      $("#ct",r).innerHTML='<h3 style="margin-bottom:6px">Your cart</h3>'+(rows||'<p class="muted">Cart is empty.</p>')+(ids.length?'<div class="big">₹'+tot+'</div><button class="btn" id="co">Place order</button>':"");
+      if(ids.length)$("#co",r).onclick=function(){cart={};done(tot)};
+    }
+    $("#s",r).oninput=grid;
+    r.onclick=function(e){var t=e.target.dataset;
+      if(t.a!=null)cart[t.a]=(cart[t.a]||0)+1;
+      if(t.p!=null)cart[t.p]++;
+      if(t.m!=null)cart[t.m]--;
+      if(t.a!=null||t.p!=null||t.m!=null)cartDraw();
+    };
+    grid();cartDraw();
+  }
+  function done(tot){
+    r.onclick=null;
+    r.innerHTML='<div class="ok"><div style="font-size:3rem">✅</div><h3>Order placed</h3><p class="muted">Thank you! Your demo order total was ₹'+tot+'.</p><button class="btn" id="again">Continue shopping</button></div>';
+    $("#again",r).onclick=home;
+  }
+  home();
+}
+
+/* ===== 4. FAKE NEWS DETECTOR (Python + scikit-learn) ===== */
+function detect(r){
+  r.innerHTML='<textarea id="x" rows="6" placeholder="Paste a news headline or article here..."></textarea><div class="btns" style="margin:12px 0"><button class="btn" id="go">Analyze</button><button class="btn ghost" id="ex">Try an example</button></div><div id="out"></div><p class="muted" style="font-size:.9rem">This demo scores text with simple rules. The full project trains a machine-learning model on a labeled news dataset.</p>';
+  $("#ex",r).onclick=function(){$("#x",r).value="SHOCKING!!! Doctors EXPOSED: this miracle cure is 100% guaranteed and THEY don't want you to know the secret. Share before it is deleted!"};
+  $("#go",r).onclick=function(){
+    var t=$("#x",r).value,o=$("#out",r);
+    if(t.trim().length<15){o.innerHTML='<p class="muted">Paste at least one full sentence.</p>';return}
+    var s=0,why=[];
+    var hype=(t.match(/shocking|you won'?t believe|miracle|secret|exposed|100% (true|guaranteed)|they don'?t want you|viral|share before|breaking/gi)||[]).length;
+    if(hype){s+=Math.min(hype*15,45);why.push("Uses "+hype+" hype or clickbait phrase"+(hype>1?"s":""))}
+    var L=t.replace(/[^A-Za-z]/g,"");
+    if(L.length>20&&(t.replace(/[^A-Z]/g,"").length/L.length)>0.3){s+=25;why.push("Too many capital letters")}
+    if((t.match(/!/g)||[]).length>=2){s+=20;why.push("Several exclamation marks")}
+    if(/according to|reported by|official|study|university|ministry|police said|data from/i.test(t)){s-=25;why.push("Mentions a source (lowers the score)")}
+    else why.push("No source mentioned");
+    s=Math.max(0,Math.min(100,s+10));
+    var fake=s>=50;
+    o.innerHTML='<div class="verdict" style="color:'+(fake?"#ef4444":"#16a34a")+'">'+(fake?"Likely fake":"Likely real")+'</div><div class="meter"><i style="width:'+s+'%"></i></div><p class="muted">Fake-news score: '+s+' / 100</p><ul>'+why.map(function(x){return "<li>"+esc(x)+"</li>"}).join("")+"</ul>";
+  };
+}
+
+/* ===== PROJECT LIST ===== */
+var PROJECTS=[
+ {cat:"Python",title:"Expense Tracker",stack:"Python · Tkinter · SQLite",short:"Add expenses, see category totals and track your spending.",grad:"linear-gradient(135deg,#2b6cb0,#f59e0b)",icon:"Py",run:expense},
+ {cat:"Java",title:"Student Management System",stack:"Java · Swing · JDBC · MySQL",short:"Admin login, add, edit, search and delete student records.",grad:"linear-gradient(135deg,#e5532d,#7c3aed)",icon:"Java",run:student},
+ {cat:"Web Development",title:"Online Shopping Website",stack:"HTML · CSS · JavaScript · Node.js",short:"Browse products, build a cart and place an order.",grad:"linear-gradient(135deg,#0ea5a4,#2563eb)",icon:"WWW",run:shop},
+ {cat:"AI & Machine Learning",title:"Fake News Detector",stack:"Python · scikit-learn · Flask",short:"Paste news text and get a real or fake prediction.",grad:"linear-gradient(135deg,#7c3aed,#ec4899)",icon:"AI",run:detect}
+];
+var dlg=$("#dlg");
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
+PROJECTS.forEach(function(p){
+  var c=el("button","card");c.type="button";
+  var t=el("div","thumb",p.icon);t.style.background=p.grad;
+  var b=el("div","body");
+  b.appendChild(el("span","tag",p.cat));b.appendChild(el("h3",null,p.title));
+  b.appendChild(el("p",null,p.short));b.appendChild(el("span","open","Open project"));
+  c.appendChild(t);c.appendChild(b);
+  c.onclick=function(){
+    $("#dh").style.background=p.grad;$("#dt").textContent=p.title;$("#ds").textContent="Built with "+p.stack;
+    var a=$("#app");a.textContent="";a.onclick=null;p.run(a);dlg.showModal();a.scrollTop=0;
+  };
+  $("#grid").appendChild(c);
+});
+$("#close").onclick=function(){dlg.close()};
+dlg.addEventListener("click",function(e){if(e.target===dlg)dlg.close()});
+</script>
+</body>
+</html>
