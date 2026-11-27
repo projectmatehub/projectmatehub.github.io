@@ -6,348 +6,249 @@
 <title>Student Project Hub – Mini & Final Year Projects</title>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{
-  --bg:#f1f6ff;--surface:#fff;--ink:#12204a;--muted:#4f5f86;--line:#c9d8f5;
-  --accent:#0a74ff;--accent2:#7c3aed;--glow:rgba(10,116,255,.18);--glow2:rgba(124,58,237,.14);
-  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#080e2e;--surface:#111a4d;--ink:#eef3ff;--muted:#a9b8e6;--line:#2a3d9a;
-  --accent:#33d6ff;--accent2:#9b6bff;--glow:rgba(51,214,255,.22);--glow2:rgba(155,107,255,.22)}}
-:root[data-theme="dark"]{--bg:#080e2e;--surface:#111a4d;--ink:#eef3ff;--muted:#a9b8e6;--line:#2a3d9a;--accent:#33d6ff;--accent2:#9b6bff;--glow:rgba(51,214,255,.22);--glow2:rgba(155,107,255,.22)}
+:root{--bg:#070b1f;--sf:#111838;--ink:#f1f4ff;--mu:#9aa8d6;--ln:#26316b;--c1:#22d3ee;--c2:#8b5cf6;--c3:#f472b6;--g:linear-gradient(90deg,var(--c1),var(--c2) 55%,var(--c3))}
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "DM Sans",system-ui,sans-serif;
-  background-image:radial-gradient(50rem 28rem at 85% -5%,var(--glow),transparent 60%),radial-gradient(40rem 26rem at -10% 35%,var(--glow2),transparent 60%)}
-h1,h2,h3{font-family:"Bricolage Grotesque","DM Sans",system-ui,sans-serif;line-height:1.08;margin:0}
-:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
-.wrap{max-width:960px;margin:0 auto;padding:0 22px}
-section{padding:48px 0}
-h2{font-size:clamp(1.9rem,6vw,2.8rem);font-weight:800;margin-bottom:12px}
-.muted,.lead{color:var(--muted)}
-.lead{max-width:56ch;margin:0 0 28px}
-.hero{padding:48px 0 30px}
-.hero h1{font-size:clamp(3rem,13vw,6.5rem);font-weight:800;font-style:italic;letter-spacing:-.02em}
-.hero h1 span{display:block;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding-right:.1em}
-.hero p{font-size:1.2rem;max-width:36ch;margin:22px 0 28px}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:hidden;background-image:radial-gradient(46rem 26rem at 90% -5%,rgba(139,92,246,.35),transparent 60%),radial-gradient(40rem 24rem at -10% 30%,rgba(34,211,238,.2),transparent 60%);background-repeat:no-repeat}
+h1,h2,h3{font-family:"Bricolage Grotesque","DM Sans",sans-serif;line-height:1.1;margin:0}
+:focus-visible{outline:3px solid var(--c1);outline-offset:3px;border-radius:8px}
+.wrap{width:100%;max-width:1040px;margin:0 auto;padding:0 20px}
+section{padding:52px 0}
+h2{font-size:clamp(1.8rem,5.5vw,2.7rem);font-weight:800;margin-bottom:10px}
+.lead{color:var(--mu);max-width:58ch;margin:0 0 28px}
+.hero{padding:64px 0 34px}
+.hero h1{font-size:clamp(2.8rem,12vw,6rem);font-weight:800;letter-spacing:-.02em}
+.hero h1 span{display:block;background:var(--g);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding:0 .1em .08em 0}
+.hero p{font-size:1.2rem;color:var(--mu);max-width:34ch;margin:22px 0 28px}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 24px;border-radius:999px;font:700 1rem "DM Sans",sans-serif;text-decoration:none;cursor:pointer;
-  background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;border:2px solid transparent;box-shadow:0 8px 24px var(--glow)}
-.btn.ghost{background:transparent;color:var(--ink);border-color:var(--accent);box-shadow:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 26px;border-radius:999px;font:700 1rem "DM Sans",sans-serif;text-decoration:none;cursor:pointer;background:var(--g);color:#06102a;border:2px solid transparent;box-shadow:0 10px 28px rgba(139,92,246,.35);transition:transform .2s,filter .2s}
+.btn:hover{transform:translateY(-3px);filter:brightness(1.1)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--c1);box-shadow:none}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:30px 0 0;padding:0}
-.chips li{list-style:none;border:1px solid var(--accent);background:var(--glow);border-radius:999px;padding:6px 14px;font-size:.95rem;font-weight:500}
-
-.work{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
-.card{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 10px 30px var(--glow);transition:transform .2s,border-color .2s}
-.card:hover{transform:translateY(-4px);border-color:var(--accent)}
-.card:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-.thumb{height:140px;display:grid;place-items:center;font:800 2.6rem "Bricolage Grotesque",sans-serif;color:#fff}
-.card .body{padding:18px 20px 22px}
-.tag{display:inline-block;font-size:.85rem;font-weight:700;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:2px 10px;margin-bottom:10px}
-.card h3{font-size:1.3rem;margin-bottom:6px}
-.card p{margin:0 0 10px;color:var(--muted);font-size:.97rem}
-.open{font-weight:700;color:var(--accent)}
-
-.contact{background:linear-gradient(135deg,var(--glow),var(--glow2)),var(--surface);border:2px solid var(--accent);border-radius:24px;padding:36px 26px;text-align:center}
-.contact .btns{justify-content:center;margin-top:20px}
-footer{padding:28px 0 96px;text-align:center;color:var(--muted);font-size:.95rem}
-.sticky{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line);display:flex;justify-content:center}
+.chips li{list-style:none;border:1px solid var(--ln);background:rgba(255,255,255,.04);border-radius:999px;padding:6px 14px;font-size:.93rem}
+.work{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:22px}
+.card{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;background:var(--sf);border:1px solid var(--ln);border-radius:22px;overflow:hidden;transition:transform .25s,border-color .25s,box-shadow .25s}
+.card:hover{transform:translateY(-8px);border-color:var(--c1);box-shadow:0 22px 50px rgba(34,211,238,.18)}
+.card:focus-visible{outline:3px solid var(--c1);outline-offset:3px}
+.thumb{height:150px;display:grid;place-items:center;font-size:3.6rem;position:relative}
+.thumb em{position:absolute;left:14px;bottom:10px;font:700 .8rem "DM Sans";font-style:normal;background:rgba(0,0,0,.35);padding:3px 10px;border-radius:99px;color:#fff}
+.card .body{padding:18px 20px 22px;display:flex;flex-direction:column;flex:1;gap:8px}
+.card h3{font-size:1.3rem}
+.card p{margin:0;color:var(--mu);font-size:.97rem;flex:1}
+.card small{color:var(--c1)}
+.open{font-weight:700;color:var(--c1);margin-top:6px}
+.contact{background:linear-gradient(135deg,rgba(34,211,238,.14),rgba(139,92,246,.2)),var(--sf);border:1px solid var(--c2);border-radius:26px;padding:42px 24px;text-align:center}
+.contact .lead{margin:10px auto 0}
+.contact .btns{justify-content:center;margin-top:24px}
+footer{padding:26px 20px 100px;text-align:center;color:var(--mu);font-size:.95rem}
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(7,11,31,.92);backdrop-filter:blur(8px);border-top:1px solid var(--ln);display:flex;justify-content:center}
 .sticky .btn{width:100%;max-width:420px}
-
-
-/* polished interactions */
-.btn,.x2,.x,.sticky a,.contact a{transition:transform .22s ease,box-shadow .22s ease,filter .22s ease,background-color .22s ease,border-color .22s ease}
-.btn:hover{transform:translateY(-3px) scale(1.025);filter:brightness(1.08);box-shadow:0 14px 32px var(--glow),0 5px 14px var(--glow2)}
-.btn:active,.x2:active{transform:translateY(0) scale(.98)}
-.btn.ghost:hover{background:var(--glow);box-shadow:0 10px 24px var(--glow)}
-.x2:hover{background:var(--accent);color:#fff;border-color:var(--accent);transform:translateY(-2px)}
-.card{transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s,border-color .28s}
-.card:hover{transform:translateY(-8px) scale(1.012);box-shadow:0 22px 48px var(--glow),0 8px 20px var(--glow2)}
-.card:hover .thumb{filter:saturate(1.2) brightness(1.08)}
-.thumb{transition:filter .25s}
-a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
-
-/* app window */
-dialog{border:1px solid var(--accent);background:var(--surface);color:var(--ink);border-radius:22px;padding:0;width:calc(100% - 20px);max-width:760px;height:92vh;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5)}
-dialog[open]{display:flex;flex-direction:column}
-dialog::backdrop{background:rgba(3,8,30,.75)}
-.dhead{position:relative;padding:18px 62px 16px 20px;color:#fff;flex:none}
-.dhead h3{font-size:1.5rem}
-.dhead small{opacity:.92;font-size:.9rem}
-.x{position:absolute;top:10px;right:10px;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.28);color:#fff;font-size:1.4rem;cursor:pointer}
-#app{padding:18px 20px;overflow:auto;flex:1}
-.dfoot{flex:none;padding:12px 20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:.92rem;color:var(--muted)}
-input,select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 13px;width:100%}
-textarea{resize:vertical}
-.row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:14px}
-.btn.sm{padding:8px 16px;font-size:.92rem}
-.big{font:800 2.2rem "Bricolage Grotesque",sans-serif;margin:6px 0 10px}
-.big small{font:400 1rem "DM Sans",sans-serif;color:var(--muted)}
-.bar{position:relative;display:flex;justify-content:space-between;padding:6px 12px;margin:6px 0;border-radius:8px;background:var(--bg);overflow:hidden}
-.bar i{position:absolute;left:0;top:0;bottom:0;background:var(--glow)}
-.bar span,.bar b{position:relative}
-.item{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
-.item span{flex:1}.item small{color:var(--muted)}
-.x2{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:8px;padding:4px 10px;cursor:pointer;font:inherit}
-.scroll{overflow-x:auto;margin-top:12px}
-table{width:100%;border-collapse:collapse;font-size:.95rem}
-th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
-.login{max-width:320px;margin:30px auto;display:grid;gap:12px;text-align:center}
-.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin:14px 0}
-.prod{border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center;background:var(--bg)}
-.prod div{font-size:2.2rem}.prod b{display:block}
-.cart{border:2px solid var(--accent);border-radius:14px;padding:12px 14px}
-.ok{text-align:center;padding:40px 10px;display:grid;gap:12px;justify-items:center}
-.meter{height:12px;border-radius:99px;background:var(--bg);border:1px solid var(--line);overflow:hidden;margin:10px 0}
-.meter i{display:block;height:100%;background:linear-gradient(90deg,#22c55e,#f59e0b,#ef4444)}
-.verdict{font:800 1.6rem "Bricolage Grotesque",sans-serif}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <main>
 <header class="hero wrap">
   <h1>Student<span>Project Hub</span></h1>
-  <p>Help with your mini or final year project, from idea to report and presentation.</p>
-  <div class="btns">
-    <a class="btn" id="dm1" href="#" target="_blank" rel="noopener">Send us a DM</a>
-    <a class="btn ghost" href="#work">Try our projects</a>
-  </div>
+  <p>Mini and final year projects, from idea to report and presentation.</p>
+  <div class="btns"><a class="btn" id="dm1" href="#" target="_blank" rel="noopener">Send us a DM</a><a class="btn ghost" href="#work">Try our projects</a></div>
   <ul class="chips"><li>Python</li><li>Java</li><li>Web</li><li>AI &amp; ML</li><li>Reports</li><li>PPT</li></ul>
 </header>
-
 <section id="work"><div class="wrap">
   <h2>Try our projects</h2>
-  <p class="lead">Tap a project to open it and use it, just like the one you would submit.</p>
+  <p class="lead">Tap a project. It opens in a new tab as a complete website, exactly like the one you would submit.</p>
   <div class="work" id="grid"></div>
 </div></section>
-
 <section><div class="wrap"><div class="contact">
   <h2>Need help with your project?</h2>
-  <p class="lead" style="margin:10px auto 0">Innovative ideas, complete documentation and on-time support. Message us your topic and deadline.</p>
-  <div class="btns"><a class="btn" id="dm2" href="#" target="_blank" rel="noopener">DM on Instagram</a>
-  <a class="btn ghost" id="wa" href="#" target="_blank" rel="noopener" hidden>WhatsApp</a>
-  <a class="btn ghost" href="mailto:projectdev8526@gmail.com">Email us</a></div>
+  <p class="lead">Innovative ideas, complete documentation and on-time support. Message us your topic and deadline.</p>
+  <div class="btns"><a class="btn" id="dm2" href="#" target="_blank" rel="noopener">DM on Instagram</a><a class="btn ghost" id="wa" href="#" target="_blank" rel="noopener" hidden>WhatsApp</a><a class="btn ghost" href="mailto:projectdev8526@gmail.com">Email us</a></div>
 </div></div></section>
 </main>
-<footer class="wrap">Student Project Hub · Affordable · Reliable · Student Friendly</footer>
+<footer>Student Project Hub · Affordable · Reliable · Student Friendly</footer>
 <div class="sticky"><a class="btn" id="dm3" href="#" target="_blank" rel="noopener">DM now</a></div>
-
-<dialog id="dlg" aria-labelledby="dt">
-  <div class="dhead" id="dh"><button class="x" id="close" aria-label="Close">×</button><h3 id="dt"></h3><small id="ds"></small></div>
-  <div id="app"></div>
-  <div class="dfoot"><span>Browser demo of the project.</span><a class="btn sm" id="dm4" href="#" target="_blank" rel="noopener">Get this project</a></div>
-</dialog>
 
 <script>
 /* ===== EDIT THESE ===== */
 var INSTAGRAM_USERNAME = "project_mate_hub"; // without @
 var WHATSAPP_NUMBER = "918885901148";        // country code 91 + number
-
-var $=function(s,r){return (r||document).querySelector(s)};
-var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
-function load(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
-function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 var ig="https://ig.me/m/"+INSTAGRAM_USERNAME;
-["dm1","dm2","dm3","dm4"].forEach(function(i){$("#"+i).href=ig});
-if(WHATSAPP_NUMBER){var w=$("#wa");w.href="https://wa.me/"+WHATSAPP_NUMBER;w.hidden=false}
+["dm1","dm2","dm3"].forEach(function(i){document.getElementById(i).href=ig});
+if(WHATSAPP_NUMBER){var w=document.getElementById("wa");w.href="https://wa.me/"+WHATSAPP_NUMBER;w.hidden=false}
 
-/* ===== 1. EXPENSE TRACKER (Python + Tkinter + SQLite) ===== */
-function expense(r){
-  var d=load("ph_exp",[{t:"Groceries",a:1250,c:"Food"},{t:"Bus pass",a:480,c:"Travel"}]);
-  r.innerHTML='<div class="row2"><input id="t" placeholder="Spent on"><input id="a" type="number" min="1" placeholder="Amount ₹"><select id="c"><option>Food</option><option>Travel</option><option>Study</option><option>Fun</option><option>Other</option></select><button class="btn sm" id="add">Add</button></div><div id="sum"></div><div id="ls"></div>';
-  function draw(){
-    save("ph_exp",d);
-    var tot=d.reduce(function(s,x){return s+x.a},0),by={};
-    d.forEach(function(x){by[x.c]=(by[x.c]||0)+x.a});
-    $("#sum",r).innerHTML='<div class="big">₹'+tot.toLocaleString("en-IN")+'<small> total spent</small></div>'+
-      Object.keys(by).map(function(k){return '<div class="bar"><i style="width:'+(tot?by[k]/tot*100:0)+'%"></i><span>'+k+'</span><b>₹'+by[k]+'</b></div>'}).join("");
-    $("#ls",r).innerHTML=d.map(function(x,i){return '<div class="item"><span>'+esc(x.t)+' <small>'+x.c+'</small></span><b>₹'+x.a+'</b><button class="x2" data-i="'+i+'" aria-label="Delete">✕</button></div>'}).join("")||'<p class="muted">No expenses yet. Add your first one above.</p>';
-  }
-  $("#add",r).onclick=function(){
-    var t=$("#t",r).value.trim(),a=parseFloat($("#a",r).value);
-    if(!t||!(a>0))return;
-    d.unshift({t:t,a:a,c:$("#c",r).value});$("#t",r).value="";$("#a",r).value="";draw();
-  };
-  $("#ls",r).onclick=function(e){var i=e.target.dataset.i;if(i!=null){d.splice(i,1);draw()}};
-  draw();
+/* ===== SHARED BASE FOR EVERY PROJECT TAB ===== */
+var BC="*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;font:15px/1.5 'DM Sans',system-ui,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}h1,h2,h3,h4{margin:0;line-height:1.2;font-family:'Bricolage Grotesque','DM Sans',sans-serif}p{margin:0}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;transition:transform .15s,filter .15s,background .2s}button:hover{filter:brightness(1.08)}button:active{transform:scale(.97)}input,select,textarea{width:100%;padding:11px 13px;border-radius:10px;border:1px solid var(--ln);background:#fff;color:inherit}input:focus,select:focus,textarea:focus{outline:2px solid var(--ac);border-color:transparent}.tw{overflow-x:auto}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:13px 12px;border-bottom:1px solid var(--ln);white-space:nowrap;font-size:14px}th{font-size:12px;font-weight:700;color:var(--mu);text-transform:uppercase;letter-spacing:.04em}"+
+".get{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:900;background:#111;color:#fff;font-weight:700;text-decoration:none;padding:11px 18px;border-radius:99px;box-shadow:0 8px 24px rgba(0,0,0,.35);border:2px solid #fff}#toast{position:fixed;left:50%;top:16px;transform:translate(-50%,-90px);background:#111;color:#fff;padding:11px 20px;border-radius:12px;font-weight:600;z-index:999;transition:.3s;max-width:90vw}#toast.show{transform:translate(-50%,0)}@media(prefers-reduced-motion:reduce){*{transition:none!important}}";
+function pre(){
+  window.q=function(s,r){return(r||document).querySelector(s)};
+  window.esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+  window.ld=function(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
+  window.sv=function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+  window.toast=function(t){var x=q("#toast");if(!x){x=document.createElement("div");x.id="toast";document.body.appendChild(x)}x.textContent=t;x.className="show";clearTimeout(x.t);x.t=setTimeout(function(){x.className=""},2300)};
 }
 
-/* ===== 2. STUDENT MANAGEMENT SYSTEM (Java + Swing + MySQL) ===== */
-function student(r){
-  var d=load("ph_stu",[{id:101,n:"Anita",c:"B.Tech CSE",m:86},{id:102,n:"Ravi",c:"B.Tech IT",m:72},{id:103,n:"Meena",c:"BCA",m:91}]),edit=0;
-  function login(){
-    r.innerHTML='<div class="login"><h3>Admin login</h3><input id="u" placeholder="Username"><input id="p" type="password" placeholder="Password"><button class="btn" id="go">Login</button><p class="muted" id="msg">Demo login: admin / admin123</p></div>';
-    $("#go",r).onclick=function(){
-      if($("#u",r).value==="admin"&&$("#p",r).value==="admin123")main();
-      else $("#msg",r).textContent="Wrong username or password.";
-    };
-  }
-  function main(){
-    r.innerHTML='<div class="row2"><input id="n" placeholder="Student name"><input id="c" placeholder="Course"><input id="m" type="number" min="0" max="100" placeholder="Marks"><button class="btn sm" id="sv">Add student</button></div><input id="s" placeholder="Search by name or course"><p class="muted" id="st"></p><div class="scroll"><table><thead><tr><th>ID</th><th>Name</th><th>Course</th><th>Marks</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>';
-    function draw(){
-      save("ph_stu",d);
-      var q=$("#s",r).value.toLowerCase();
-      var f=d.filter(function(x){return (x.n+" "+x.c).toLowerCase().indexOf(q)>-1});
-      var avg=d.length?Math.round(d.reduce(function(s,x){return s+x.m},0)/d.length):0;
-      $("#st",r).textContent=d.length+" students · average marks "+avg;
-      $("#tb",r).innerHTML=f.map(function(x){return '<tr><td>'+x.id+'</td><td>'+esc(x.n)+'</td><td>'+esc(x.c)+'</td><td>'+x.m+'</td><td><button class="x2" data-e="'+x.id+'">Edit</button> <button class="x2" data-d="'+x.id+'">Delete</button></td></tr>'}).join("")||'<tr><td colspan="5">No students found.</td></tr>';
-    }
-    $("#sv",r).onclick=function(){
-      var n=$("#n",r).value.trim(),c=$("#c",r).value.trim(),m=parseInt($("#m",r).value,10);
-      if(!n||!c||isNaN(m)||m<0||m>100)return;
-      if(edit){d.forEach(function(x){if(x.id===edit){x.n=n;x.c=c;x.m=m}});edit=0;$("#sv",r).textContent="Add student"}
-      else d.push({id:d.reduce(function(s,x){return Math.max(s,x.id)},100)+1,n:n,c:c,m:m});
-      $("#n",r).value="";$("#c",r).value="";$("#m",r).value="";draw();
-    };
-    $("#s",r).oninput=draw;
-    $("#tb",r).onclick=function(e){
-      var t=e.target;
-      if(t.dataset.d){d=d.filter(function(x){return x.id!=t.dataset.d});draw()}
-      if(t.dataset.e){var x=d.filter(function(y){return y.id==t.dataset.e})[0];edit=x.id;
-        $("#n",r).value=x.n;$("#c",r).value=x.c;$("#m",r).value=x.m;$("#sv",r).textContent="Save changes"}
-    };
-    draw();
-  }
-  login();
+/* ================= 1. CAMPUSCONNECT (original menus, college look) ================= */
+var CC_CSS=":root{--ac:#f2b705;--n:#10264a;--n2:#1e4380;--g:#f2b705;--bg:#f2f5fb;--ink:#14213b;--mu:#66738f;--ln:#e2e8f3}body{background:var(--bg);color:var(--ink)}"+
+".sh{display:grid;grid-template-columns:262px minmax(0,1fr);min-height:100vh}aside{background:linear-gradient(180deg,#0c1d3b,#142f5c);color:#fff;padding:24px 14px;display:flex;flex-direction:column;gap:16px;position:sticky;top:0;height:100vh;overflow:auto}.logo{display:flex;gap:11px;align-items:center;padding:0 10px;font:800 20px 'Bricolage Grotesque'}.logo i{font-style:normal;background:var(--g);color:#10264a;padding:9px 8px;border-radius:12px;font-size:14px}.col{font-size:11px;color:#9fb2d6;padding:0 12px;margin-top:-8px;letter-spacing:.08em}.nl{font-size:11px;letter-spacing:.14em;color:#7f94bd;padding:8px 12px 2px}nav{display:grid;gap:3px}nav button{display:flex;gap:12px;align-items:center;background:none;color:#c6d3ee;padding:12px;border-radius:11px;text-align:left;font-weight:500}nav button span{width:22px;text-align:center}nav button:hover{background:rgba(255,255,255,.08);color:#fff}nav button.on{background:var(--g);color:#10264a;font-weight:700}.sn{margin-top:auto;background:rgba(255,255,255,.08);padding:14px;border-radius:14px;font-size:12px;color:#c6d3ee}.sn b{display:block;color:#fff}"+
+"main{min-width:0}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:0 32px;height:72px;background:#fff;border-bottom:1px solid var(--ln);position:sticky;top:0;z-index:5}.top b{font-size:17px}.tr{display:flex;align-items:center;gap:12px}.tr small{color:var(--mu)}.av{width:40px;height:40px;border-radius:50%;background:var(--n);color:var(--g);display:grid;place-items:center;font-weight:800;flex:none}#vw{padding:28px 32px 90px;display:grid;gap:18px;max-width:1360px;margin:0 auto}"+
+".hero{background:linear-gradient(120deg,#10264a,#1e4380);color:#fff;border-radius:20px;padding:28px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-bottom:5px solid var(--g)}.hero h2{font-size:26px;margin-bottom:6px}.hero p{opacity:.85}.pb{background:var(--g);color:#10264a;font-weight:700;padding:11px 18px;border-radius:11px}.pb.l{background:#eef2fb;color:var(--n2)}.pb.d{background:#fdecee;color:#c0283a}.pb.s{padding:7px 12px;font-size:13px}"+
+".g4{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:16px}.c{background:#fff;border:1px solid var(--ln);border-radius:18px;padding:22px;box-shadow:0 8px 24px rgba(16,38,74,.05);min-width:0}.c h3{font-size:17px}.sp{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}.st{display:flex;gap:14px;align-items:center}.ic{width:46px;height:46px;border-radius:13px;background:#fff6d6;display:grid;place-items:center;font-size:20px;flex:none}.st small{color:var(--mu);display:block}.st b{font:800 26px 'Bricolage Grotesque'}.st em{font-style:normal;font-size:12px;color:#16a34a}.mu{color:var(--mu)}"+
+".pill{display:inline-block;padding:4px 11px;border-radius:99px;background:#e6f7ee;color:#15803d;font-size:12px;font-weight:700}.pill.w{background:#fff4dc;color:#b45309}.pill.b{background:#fdecee;color:#c0283a}.ch{height:190px;display:flex;align-items:flex-end;gap:12px;padding-top:10px;border-bottom:1px solid var(--ln)}.ch div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;font-size:12px;color:var(--mu)}.ch i{width:65%;max-width:38px;border-radius:8px 8px 2px 2px;background:linear-gradient(#2d5aa8,#10264a)}"+
+".li{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--ln)}.li:last-child{border:0}.li>div{flex:1;min-width:0}.li small{display:block;color:var(--mu)}.pr{height:9px;background:#e8edf6;border-radius:9px;overflow:hidden;margin-top:6px}.pr i{display:block;height:100%;background:linear-gradient(90deg,var(--n2),var(--g));border-radius:9px}.fm{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}.fm label{font-weight:600;font-size:13px;display:block;margin-bottom:5px}.ring{width:150px;height:150px;border-radius:50%;display:grid;place-items:center;margin:8px auto 14px}.ring div{width:112px;height:112px;border-radius:50%;background:#fff;display:grid;place-items:center;font:800 28px 'Bricolage Grotesque'}.ttg{display:grid;grid-template-columns:repeat(5,minmax(150px,1fr));gap:10px;overflow-x:auto}.sl{border:1px solid var(--ln);border-radius:12px;padding:12px;background:#f8faff}.sl b{display:block}.sl small{color:var(--mu)}.sl.f{background:#fff6d6;border-color:#f2d36b}"+
+"@media(max-width:860px){.sh{display:block}aside{position:sticky;top:0;height:auto;z-index:20;padding:10px 10px 8px;gap:6px}.col,.nl,.sn{display:none}.logo{font-size:17px;padding:0 6px}nav{display:flex;overflow-x:auto;gap:4px;padding-bottom:2px}nav button{white-space:nowrap;padding:9px 12px;font-size:13px}.top{position:static;height:auto;padding:14px 16px}.tr small{display:none}#vw{padding:18px 14px 90px}.hero{padding:22px 18px}.hero h2{font-size:22px}}";
+function campus(){
+ var S=ld("cc_s3",[["STU202601","Aarav Sharma","B.Tech CSE","3rd Year",92,"Active"],["STU202602","Diya Reddy","B.Tech CSE","3rd Year",88,"Active"],["STU202603","Kabir Mehta","B.Tech IT","2nd Year",76,"Active"],["STU202604","Ananya Rao","BCA","2nd Year",95,"Active"],["STU202605","Ishaan Patel","B.Tech CSE","1st Year",68,"Pending"]]);
+ var A=ld("cc_a3",[["Database Normalization Case Study","DBMS","02 Dec 2026",0],["Machine Learning Model Report","AI & ML","05 Dec 2026",0],["Operating Systems Lab","OS","30 Nov 2026",1],["Computer Networks Assignment","CN","08 Dec 2026",0]]);
+ var F=ld("cc_f3",{p:0}),cur="dash";
+ var M=[["dash","▦","Dashboard"],["stu","👥","Students"],["att","🗓","Attendance"],["asg","📝","Assignments"],["fee","₹","Fee management"],["tt","🕘","Timetable"],["rep","📊","Reports"],["pro","⚙️","Profile & settings"]];
+ function save(){sv("cc_s3",S);sv("cc_a3",A);sv("cc_f3",F)}
+ function st(l,v,s,i){return '<div class="c st"><div class="ic">'+i+'</div><div><small>'+l+'</small><b>'+v+'</b><em>'+s+'</em></div></div>'}
+ function tb(L,del){return '<div class="tw"><table><thead><tr><th>ID</th><th>Name</th><th>Course</th><th>Year</th><th>Attendance</th><th>Status</th>'+(del?'<th></th>':'')+'</tr></thead><tbody>'+(L.map(function(s){return '<tr><td>'+s[0]+'</td><td><b>'+esc(s[1])+'</b></td><td>'+esc(s[2])+'</td><td>'+s[3]+'</td><td>'+s[4]+'%</td><td><span class="pill '+(s[5]==="Pending"?"w":"")+'">'+s[5]+'</span></td>'+(del?'<td><button class="pb d s" data-r="'+S.indexOf(s)+'">Remove</button></td>':'')+'</tr>'}).join("")||'<tr><td colspan="7" class="mu">No students found.</td></tr>')+'</tbody></table></div>'}
+ function hd(t,s,b){return '<div class="sp" style="margin:0"><div><h2 style="font-size:26px">'+t+'</h2><p class="mu">'+s+'</p></div>'+(b||"")+'</div>'}
+ q("#app").innerHTML='<div class="sh"><aside><div class="logo"><i>CC</i>CampusConnect</div><div class="col">GREENFIELD INSTITUTE OF TECHNOLOGY</div><div class="nl">WORKSPACE</div><nav id="nv"></nav><div class="sn"><b>Academic year 2026–27</b>Semester 5 · Computer Science<br>Demo environment · Sample records</div></aside><main><div class="top"><div><b id="ttl"></b> <span class="mu">/ Campus portal</span></div><div class="tr"><small>Friday, 27 November 2026</small><div class="av">AS</div><div><b style="font-size:14px;display:block">Aarav Sharma</b><small>Student account</small></div></div></div><div id="vw"></div></main></div>';
+ var V={
+ dash:function(){var av=Math.round(S.reduce(function(a,s){return a+s[4]},0)/S.length),pd=A.filter(function(a){return !a[3]}).length;
+  return '<div class="hero"><div><h2>Good morning, Aarav 👋</h2><p>Here is what is happening with your academics today.</p></div><button class="pb" data-v="asg">View assignments</button></div><div class="g4">'+st("Total students",S.length,"↑ 8.2% vs last semester","👥")+st("Average attendance",av+"%","↑ 2.4% this month","🗓")+st("Pending assignments",pd,"Due this week","📝")+st("Fee balance",F.p?"₹0":"₹8,500",F.p?"Fully paid":"Due 10 Dec 2026","₹")+'</div><div class="g2"><div class="c"><div class="sp"><h3>Attendance analytics</h3><span class="pill">This semester</span></div><div class="ch">'+[["Jul",68],["Aug",78],["Sep",74],["Oct",88],["Nov",92],["Dec",85]].map(function(x){return '<div><i style="height:'+x[1]+'%"></i>'+x[0]+'</div>'}).join("")+'</div></div><div class="c"><h3 style="margin-bottom:6px">Notices</h3>'+[["📢","Internal assessment – 2","07 Dec"],["🧪","Project review presentations","14 Dec"],["🎓","Semester examinations begin","04 Jan"]].map(function(n){return '<div class="li"><div class="ic">'+n[0]+'</div><div><b>'+n[1]+'</b><small>'+n[2]+', 2026</small></div></div>'}).join("")+'</div></div><div class="c"><div class="sp"><h3>Student directory</h3><button class="pb l s" data-v="stu">View all students</button></div>'+tb(S.slice(0,4))+'</div>'},
+ stu:function(){return hd("Student directory","Manage student profiles and academic information.")+'<div class="c"><h3 style="margin-bottom:12px">Add a student</h3><div class="fm"><div><label>Full name</label><input id="nn" placeholder="e.g. Rahul Verma"></div><div><label>Course</label><select id="nc"><option>B.Tech CSE</option><option>B.Tech IT</option><option>BCA</option><option>MCA</option></select></div><div><label>Year</label><select id="ny"><option>1st Year</option><option>2nd Year</option><option>3rd Year</option><option>4th Year</option></select></div><div style="align-self:end"><button class="pb" id="ad" style="width:100%">Add student</button></div></div></div><div class="c"><div class="sp"><h3>All students</h3><input id="sr" placeholder="Search name, ID or course" style="max-width:280px"></div><div id="rw"></div></div>'},
+ att:function(){var sb=[["Database Management",94],["Machine Learning",90],["Operating Systems",86],["Computer Networks",93],["Software Engineering",97]];return hd("Attendance overview","Track your class participation.",'<span class="pill">Semester 5</span>')+'<div class="g4">'+st("Overall attendance","92%","Above 75% requirement","🗓")+st("Classes attended","46/50","4 absences","✅")+st("Subjects on track","5/5","All eligible","🎯")+'</div><div class="g2"><div class="c"><h3 style="margin-bottom:8px">Subject-wise</h3>'+sb.map(function(x){return '<div style="margin:12px 0"><div class="sp" style="margin:0"><b>'+x[0]+'</b><span>'+x[1]+'%</span></div><div class="pr"><i style="width:'+x[1]+'%"></i></div></div>'}).join("")+'</div><div class="c"><h3 style="margin-bottom:6px">Recent records</h3>'+[["27 Nov","Database Management","Present"],["26 Nov","Machine Learning","Present"],["25 Nov","Operating Systems","Absent"],["24 Nov","Computer Networks","Present"],["23 Nov","Software Engineering","Present"]].map(function(r){return '<div class="li"><div><b>'+r[1]+'</b><small>'+r[0]+' 2026</small></div><span class="pill '+(r[2]==="Absent"?"b":"")+'">'+r[2]+'</span></div>'}).join("")+'</div></div>'},
+ asg:function(){return hd("Assignments","Stay on top of coursework and deadlines.")+'<div class="c"><div class="fm"><div><label>Title</label><input id="at" placeholder="Assignment title"></div><div><label>Subject</label><input id="as" placeholder="e.g. DBMS"></div><div style="align-self:end"><button class="pb" id="aa" style="width:100%">Create assignment</button></div></div></div><div class="c"><div class="tw"><table><thead><tr><th>Assignment</th><th>Subject</th><th>Due date</th><th>Status</th><th></th></tr></thead><tbody>'+A.map(function(a,i){return '<tr><td><b>'+esc(a[0])+'</b></td><td>'+esc(a[1])+'</td><td>'+a[2]+'</td><td><span class="pill '+(a[3]?"":"w")+'">'+(a[3]?"Submitted":"Pending")+'</span></td><td>'+(a[3]?"—":'<button class="pb l s" data-s="'+i+'">Mark submitted</button>')+'</td></tr>'}).join("")+'</tbody></table></div></div>'},
+ fee:function(){return hd("Fee management","Semester fee details and payment status.",F.p?'<span class="pill">Account up to date</span>':'<button class="pb" id="pay">Pay ₹8,500</button>')+'<div class="g4">'+st("Total semester fee","₹48,500","Academic year 2026–27","🏦")+st("Amount paid",F.p?"₹48,500":"₹40,000",F.p?"100% completed":"82% completed","✅")+st("Outstanding",F.p?"₹0":"₹8,500",F.p?"Nothing due":"Due 10 Dec 2026","⏳")+st("Scholarship","₹5,000","Merit scholarship credited","🏅")+'</div><div class="c"><h3 style="margin-bottom:10px">Payment history</h3><div class="tw"><table><thead><tr><th>Transaction</th><th>Description</th><th>Date</th><th>Amount</th><th>Status</th></tr></thead><tbody><tr><td>TXN-2026-0412</td><td>Installment 1</td><td>12 Aug 2026</td><td>₹25,000</td><td><span class="pill">Paid</span></td></tr><tr><td>TXN-2026-0528</td><td>Installment 2</td><td>28 Sep 2026</td><td>₹15,000</td><td><span class="pill">Paid</span></td></tr><tr><td>INV-2026-0610</td><td>Final installment</td><td>'+(F.p?"27 Nov 2026":"Due 10 Dec 2026")+'</td><td>₹8,500</td><td><span class="pill '+(F.p?"":"w")+'">'+(F.p?"Paid":"Pending")+'</span></td></tr></tbody></table></div></div>'},
+ tt:function(){var d=["Monday","Tuesday","Wednesday","Thursday","Friday"],s=[["DBMS","09:00","Room 204"],["Machine Learning","11:00","Lab 3"],["Operating Systems","12:30","Room 108"],["Computer Networks","14:00","Room 302"],["Software Engg.","15:00","Room 210"]];return hd("Class timetable","Your weekly lecture and lab schedule.",'<span class="pill">Semester 5</span>')+'<div class="ttg">'+d.map(function(x,i){return '<div class="sl'+(i===4?" f":"")+'"><small>'+x+(i===4?" · Today":"")+'</small><b>'+s[i][0]+'</b><small>'+s[i][1]+' · '+s[i][2]+'</small></div>'}).join("")+'</div><div class="c"><h3 style="margin-bottom:6px">Important academic dates</h3>'+[["📘","Internal assessment – 2","07 Dec 2026"],["🧪","Project review","14 Dec 2026"],["🎓","Semester examinations","04 Jan 2027"]].map(function(n){return '<div class="li"><div class="ic">'+n[0]+'</div><div><b>'+n[1]+'</b></div><span class="mu">'+n[2]+'</span></div>'}).join("")+'</div>'},
+ rep:function(){return hd("Academic reports","Consolidated view of your performance.",'<button class="pb" onclick="window.print()">Print report</button>')+'<div class="g2"><div class="c" style="text-align:center"><h3>Cumulative GPA</h3><div class="ring" style="background:conic-gradient(var(--g) 86%,#e8edf6 0)"><div>8.6</div></div><p class="mu">Out of 10 · Top 10% of batch</p></div><div class="c"><h3 style="margin-bottom:8px">Semester overview</h3>'+[["Semester 1",8.1],["Semester 2",8.3],["Semester 3",8.5],["Semester 4",8.6]].map(function(x){return '<div style="margin:12px 0"><div class="sp" style="margin:0"><b>'+x[0]+'</b><span>CGPA '+x[1]+'</span></div><div class="pr"><i style="width:'+x[1]*10+'%"></i></div></div>'}).join("")+'</div></div>'},
+ pro:function(){return hd("Profile & settings","Manage your student account.",'<span class="pill">Verified student</span>')+'<div class="c"><div class="fm"><div><label>Full name</label><input value="Aarav Sharma"></div><div><label>Student ID</label><input value="STU202601" disabled></div><div><label>Email</label><input value="aarav@greenfield.edu"></div><div><label>Course</label><input value="B.Tech Computer Science"></div><div><label>Academic year</label><input value="3rd Year · Semester 5"></div><div><label>Department</label><input value="Computer Science & Engineering"></div></div><button class="pb" id="pv" style="margin-top:18px">Save changes</button></div>'}};
+ function rows(){var f=q("#sr").value.toLowerCase();q("#rw").innerHTML=tb(S.filter(function(s){return(s[0]+s[1]+s[2]).toLowerCase().indexOf(f)>-1}),1)}
+ function go(v){cur=v;q("#nv").innerHTML=M.map(function(m){return '<button data-v="'+m[0]+'" class="'+(m[0]===v?"on":"")+'"><span>'+m[1]+'</span>'+m[2]+'</button>'}).join("");q("#ttl").textContent=M.filter(function(m){return m[0]===v})[0][2];q("#vw").innerHTML=V[v]();window.scrollTo(0,0);
+  if(v==="stu"){rows();q("#sr").oninput=rows;q("#ad").onclick=function(){var n=q("#nn").value.trim();if(!n){toast("Enter the student name");return}S.push(["STU"+String(Date.now()).slice(-6),n,q("#nc").value,q("#ny").value,100,"Active"]);save();toast("Student added");go("stu")}}
+  if(v==="asg")q("#aa").onclick=function(){var t=q("#at").value.trim();if(!t){toast("Enter an assignment title");return}A.push([t,q("#as").value.trim()||"General","15 Dec 2026",0]);save();toast("Assignment created");go("asg")};
+  if(v==="fee"&&q("#pay"))q("#pay").onclick=function(){F.p=1;save();toast("Payment successful");go("fee")};
+  if(v==="pro")q("#pv").onclick=function(){toast("Profile saved")}}
+ document.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var D=b.dataset;if(D.v)go(D.v);if(D.r!=null){S.splice(D.r,1);save();toast("Student removed");rows()}if(D.s!=null){A[D.s][3]=1;save();toast("Marked as submitted");go("asg")}});
+ go("dash");
 }
 
-/* ===== 3. ONLINE SHOPPING WEBSITE (HTML, CSS, JS) ===== */
-function shop(r){
-  var P=[["🎧","Headphones",1499],["🎒","Backpack",899],["⌚","Smart watch",2299],["📚","Notebook set",249],["🖱️","Wireless mouse",599],["💡","Desk lamp",749]];
-  var cart={};
-  function home(){
-    r.innerHTML='<input id="s" placeholder="Search products"><div class="pgrid" id="pg"></div><div class="cart" id="ct"></div>';
-    function grid(){
-      var q=$("#s",r).value.toLowerCase();
-      $("#pg",r).innerHTML=P.map(function(p,i){return p[1].toLowerCase().indexOf(q)>-1?'<div class="prod"><div>'+p[0]+'</div><b>'+p[1]+'</b><span class="muted">₹'+p[2]+'</span><br><button class="btn sm" data-a="'+i+'" style="margin-top:8px">Add to cart</button></div>':""}).join("")||'<p class="muted">No products match.</p>';
-    }
-    function cartDraw(){
-      var ids=Object.keys(cart).filter(function(i){return cart[i]>0}),tot=0;
-      var rows=ids.map(function(i){tot+=P[i][2]*cart[i];return '<div class="item"><span>'+P[i][0]+' '+P[i][1]+'</span><button class="x2" data-m="'+i+'">−</button><b>'+cart[i]+'</b><button class="x2" data-p="'+i+'">+</button><b>₹'+P[i][2]*cart[i]+'</b></div>'}).join("");
-      $("#ct",r).innerHTML='<h3 style="margin-bottom:6px">Your cart</h3>'+(rows||'<p class="muted">Cart is empty.</p>')+(ids.length?'<div class="big">₹'+tot+'</div><button class="btn" id="co">Place order</button>':"");
-      if(ids.length)$("#co",r).onclick=function(){cart={};done(tot)};
-    }
-    $("#s",r).oninput=grid;
-    r.onclick=function(e){var t=e.target.dataset;
-      if(t.a!=null)cart[t.a]=(cart[t.a]||0)+1;
-      if(t.p!=null)cart[t.p]++;
-      if(t.m!=null)cart[t.m]--;
-      if(t.a!=null||t.p!=null||t.m!=null)cartDraw();
-    };
-    grid();cartDraw();
-  }
-  function done(tot){
-    r.onclick=null;
-    r.innerHTML='<div class="ok"><div style="font-size:3rem">✅</div><h3>Order placed</h3><p class="muted">Thank you! Your demo order total was ₹'+tot+'.</p><button class="btn" id="again">Continue shopping</button></div>';
-    $("#again",r).onclick=home;
-  }
-  home();
+/* ================= 2. SPENDWISE (personal finance website) ================= */
+var EX_CSS=":root{--ac:#10b981;--ln:#e6efe9;--mu:#6b7f75;--ink:#0f2a20}body{background:#f1f7f4;color:var(--ink)}"+
+".nb{background:#fff;border-bottom:1px solid var(--ln);position:sticky;top:0;z-index:10}.nbi{max-width:1100px;margin:0 auto;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px}.lg{font:800 22px 'Bricolage Grotesque';display:flex;gap:9px;align-items:center}.lg i{font-style:normal;background:linear-gradient(135deg,#10b981,#0ea5e9);color:#fff;border-radius:11px;padding:5px 9px}.ab{background:linear-gradient(135deg,#10b981,#059669);color:#fff;padding:11px 18px;border-radius:12px;font-weight:700;box-shadow:0 8px 20px rgba(16,185,129,.35)}"+
+".pg{max-width:1100px;margin:0 auto;padding:22px 18px 90px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:18px;align-items:start}.c{background:#fff;border:1px solid var(--ln);border-radius:20px;padding:22px;box-shadow:0 8px 28px rgba(16,100,70,.06)}.bal{background:linear-gradient(135deg,#064e3b,#10b981 60%,#38bdf8);color:#fff;border:0}.bal small{opacity:.85}.bal .n{font:800 40px 'Bricolage Grotesque';margin:4px 0 16px}.mm{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mm div{background:rgba(255,255,255,.18);border-radius:14px;padding:12px}.mm b{display:block;font-size:18px}.lf{display:grid;gap:18px}"+
+".dn{width:160px;height:160px;border-radius:50%;margin:10px auto 16px;display:grid;place-items:center}.dn div{width:108px;height:108px;background:#fff;border-radius:50%;display:grid;place-items:center;text-align:center;font-weight:800;line-height:1.2}.dn small{display:block;color:var(--mu);font-weight:500}.lgd{display:grid;gap:8px}.lgd div{display:flex;align-items:center;gap:9px}.lgd i{width:11px;height:11px;border-radius:4px}.lgd span{flex:1}"+
+".fl{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.fl button{padding:7px 15px;border-radius:99px;background:#eef5f1;color:#315f4d;font-weight:600}.fl button.on{background:var(--ink);color:#fff}.tx{display:flex;gap:13px;align-items:center;padding:13px 0;border-bottom:1px solid var(--ln)}.tx:last-child{border:0}.ti{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:22px;background:#eefaf4;flex:none}.tx>div:nth-child(2){flex:1;min-width:0}.tx small{color:var(--mu);display:block}.in{color:#059669;font-weight:700}.out{color:#e11d48;font-weight:700}.x{background:none;color:#a3b3ab;font-size:16px;padding:4px 8px}.x:hover{color:#e11d48}"+
+"dialog{border:0;border-radius:22px;padding:24px;width:min(92vw,420px);box-shadow:0 30px 80px rgba(0,0,0,.35)}dialog::backdrop{background:rgba(6,40,30,.55)}.sg{display:grid;grid-template-columns:1fr 1fr;background:#eef5f1;border-radius:12px;padding:4px;margin:14px 0}.sg button{padding:9px;border-radius:9px;background:none;font-weight:700;color:var(--mu)}.sg button.on{background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.1)}dialog label{display:block;font-weight:600;font-size:13px;margin:12px 0 5px}.em{text-align:center;color:var(--mu);padding:24px 0}"+
+"@media(max-width:820px){.pg{grid-template-columns:1fr}}";
+function expense(){
+ var D=ld("ex_t2",[{n:"Monthly allowance",a:25000,c:"Income",t:"in",d:"01 Nov"},{n:"Groceries",a:1250,c:"Food",t:"out",d:"24 Nov"},{n:"Bus pass",a:480,c:"Travel",t:"out",d:"22 Nov"},{n:"Data structures book",a:650,c:"Study",t:"out",d:"18 Nov"},{n:"Movie night",a:420,c:"Fun",t:"out",d:"15 Nov"},{n:"Headphones",a:1499,c:"Shopping",t:"out",d:"10 Nov"}]),
+ IC={Food:"🍔",Travel:"🚌",Study:"📚",Fun:"🎬",Shopping:"🛍️",Income:"💼"},CL={Food:"#f59e0b",Travel:"#0ea5e9",Study:"#8b5cf6",Fun:"#ec4899",Shopping:"#14b8a6"},flt="all",ty="out";
+ q("#app").innerHTML='<div class="nb"><div class="nbi"><div class="lg"><i>₹</i>SpendWise</div><button class="ab" id="op">+ Add transaction</button></div></div><div class="pg"><div class="lf"><div class="c bal"><small>Total balance</small><div class="n" id="bl"></div><div class="mm"><div><small>↓ Income</small><b id="ii"></b></div><div><small>↑ Spent</small><b id="oo"></b></div></div></div><div class="c"><h3>Spending breakdown</h3><div class="dn" id="dn"></div><div class="lgd" id="lgd"></div></div></div><div class="c"><h3>Transactions</h3><div class="fl" id="fl"></div><input id="sr" placeholder="Search transactions"><div id="ls"></div></div></div><dialog id="dg"><h3>New transaction</h3><div class="sg"><button data-t="out" class="on">Expense</button><button data-t="in">Income</button></div><label>Description</label><input id="t" placeholder="e.g. Lunch with friends"><label>Amount (₹)</label><input id="a" type="number" min="1" placeholder="0"><label>Category</label><select id="c"><option>Food</option><option>Travel</option><option>Study</option><option>Fun</option><option>Shopping</option></select><div style="display:flex;gap:10px;margin-top:20px"><button class="ab" id="sv" style="flex:1">Save</button><button id="cl" style="padding:11px 18px;border-radius:12px;background:#eef5f1;font-weight:700">Cancel</button></div></dialog>';
+ var R=function(n){return "₹"+n.toLocaleString("en-IN")};
+ function draw(){sv("ex_t2",D);var i=0,o=0,by={};D.forEach(function(x){if(x.t==="in")i+=x.a;else{o+=x.a;by[x.c]=(by[x.c]||0)+x.a}});
+  q("#bl").textContent=R(i-o);q("#ii").textContent=R(i);q("#oo").textContent=R(o);
+  var k=Object.keys(by),p=0,g=k.map(function(c){var s=p;p+=by[c]/o*100;return CL[c]+" "+s+"% "+p+"%"}).join(",");
+  q("#dn").style.background=o?"conic-gradient("+g+")":"#e6efe9";q("#dn").innerHTML='<div><span>'+R(o)+'<small>spent</small></span></div>';
+  q("#lgd").innerHTML=k.map(function(c){return '<div><i style="background:'+CL[c]+'"></i><span>'+IC[c]+' '+c+'</span><b>'+R(by[c])+'</b></div>'}).join("")||'<div class="em">No spending yet.</div>';
+  q("#fl").innerHTML=[["all","All"],["in","Income"],["out","Expenses"]].map(function(f){return '<button data-f="'+f[0]+'" class="'+(flt===f[0]?"on":"")+'">'+f[1]+'</button>'}).join("");
+  var s=q("#sr").value.toLowerCase();
+  q("#ls").innerHTML=D.map(function(x,n){return(flt==="all"||x.t===flt)&&x.n.toLowerCase().indexOf(s)>-1?'<div class="tx"><div class="ti">'+IC[x.c]+'</div><div><b>'+esc(x.n)+'</b><small>'+x.c+' · '+x.d+'</small></div><div class="'+x.t+'">'+(x.t==="in"?"+":"−")+R(x.a)+'</div><button class="x" data-x="'+n+'" aria-label="Delete">✕</button></div>':""}).join("")||'<div class="em">No transactions found.</div>'}
+ q("#op").onclick=function(){q("#dg").showModal()};q("#cl").onclick=function(){q("#dg").close()};q("#sr").oninput=draw;
+ q("#sv").onclick=function(){var t=q("#t").value.trim(),a=parseFloat(q("#a").value);if(!t||!(a>0)){toast("Enter a description and amount");return}var d=new Date();D.unshift({n:t,a:a,c:ty==="in"?"Income":q("#c").value,t:ty,d:("0"+d.getDate()).slice(-2)+" Nov"});q("#t").value=q("#a").value="";q("#dg").close();draw();toast("Transaction saved")};
+ document.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var d=b.dataset;
+  if(d.f){flt=d.f;draw()}if(d.x!=null){D.splice(d.x,1);draw();toast("Transaction deleted")}
+  if(d.t){ty=d.t;document.querySelectorAll(".sg button").forEach(function(x){x.classList.toggle("on",x.dataset.t===ty)});q("#c").disabled=ty==="in"}});
+ draw();
 }
 
-/* ===== 4. FAKE NEWS DETECTOR (Python + scikit-learn) ===== */
-function detect(r){
-  r.innerHTML='<textarea id="x" rows="6" placeholder="Paste a news headline or article here..."></textarea><div class="btns" style="margin:12px 0"><button class="btn" id="go">Analyze</button><button class="btn ghost" id="ex">Try an example</button></div><div id="out"></div><p class="muted" style="font-size:.9rem">This demo scores text with simple rules. The full project trains a machine-learning model on a labeled news dataset.</p>';
-  $("#ex",r).onclick=function(){$("#x",r).value="SHOCKING!!! Doctors EXPOSED: this miracle cure is 100% guaranteed and THEY don't want you to know the secret. Share before it is deleted!"};
-  $("#go",r).onclick=function(){
-    var t=$("#x",r).value,o=$("#out",r);
-    if(t.trim().length<15){o.innerHTML='<p class="muted">Paste at least one full sentence.</p>';return}
-    var s=0,why=[];
-    var hype=(t.match(/shocking|you won'?t believe|miracle|secret|exposed|100% (true|guaranteed)|they don'?t want you|viral|share before|breaking/gi)||[]).length;
-    if(hype){s+=Math.min(hype*15,45);why.push("Uses "+hype+" hype or clickbait phrase"+(hype>1?"s":""))}
-    var L=t.replace(/[^A-Za-z]/g,"");
-    if(L.length>20&&(t.replace(/[^A-Z]/g,"").length/L.length)>0.3){s+=25;why.push("Too many capital letters")}
-    if((t.match(/!/g)||[]).length>=2){s+=20;why.push("Several exclamation marks")}
-    if(/according to|reported by|official|study|university|ministry|police said|data from/i.test(t)){s-=25;why.push("Mentions a source (lowers the score)")}
-    else why.push("No source mentioned");
-    s=Math.max(0,Math.min(100,s+10));
-    var fake=s>=50;
-    o.innerHTML='<div class="verdict" style="color:'+(fake?"#ef4444":"#16a34a")+'">'+(fake?"Likely fake":"Likely real")+'</div><div class="meter"><i style="width:'+s+'%"></i></div><p class="muted">Fake-news score: '+s+' / 100</p><ul>'+why.map(function(x){return "<li>"+esc(x)+"</li>"}).join("")+"</ul>";
-  };
+/* ================= 3. STUDENT MANAGEMENT SYSTEM (login + admin portal) ================= */
+var SM_CSS=":root{--ac:#4f46e5;--ln:#e5e7f2;--mu:#6b7090;--ink:#161a3a}body{background:#f4f5fb;color:var(--ink)}"+
+".lw{min-height:100vh;display:grid;grid-template-columns:1.1fr 1fr}.lp{background:linear-gradient(150deg,#1e1b4b,#4f46e5 70%,#7c3aed);color:#fff;padding:48px;display:flex;flex-direction:column;justify-content:space-between;gap:30px}.lp h1{font-size:clamp(2rem,4vw,3rem);margin:20px 0 14px}.lp li{margin:12px 0;list-style:none;display:flex;gap:10px}.lp ul{padding:0;margin:0}.lo{display:flex;gap:10px;align-items:center;font:800 20px 'Bricolage Grotesque'}.lo i{font-style:normal;background:#fff;color:#4f46e5;border-radius:11px;padding:7px 9px}.rp{display:grid;place-items:center;padding:32px 20px;background:#fff}.fb{width:100%;max-width:380px;display:grid;gap:14px}.fb h2{font-size:30px}.fb label{font-weight:600;font-size:13px;display:block;margin-bottom:5px}.pw{position:relative}.pw button{position:absolute;right:8px;top:7px;background:none;font-size:13px;color:var(--ac);font-weight:700}.er{background:#fdecee;color:#c0283a;padding:10px 12px;border-radius:10px;font-size:14px;display:none}.rm{display:flex;justify-content:space-between;font-size:14px;color:var(--mu)}.rm label{display:flex;gap:7px;align-items:center;margin:0;font-weight:400}.rm input{width:auto}.pb{background:var(--ac);color:#fff;font-weight:700;padding:13px;border-radius:12px;box-shadow:0 10px 24px rgba(79,70,229,.35)}.pb.l{background:#eef0ff;color:var(--ac);box-shadow:none}.pb.d{background:#fdecee;color:#c0283a;box-shadow:none}.pb.s{padding:7px 12px;font-size:13px}.hn{font-size:13px;color:var(--mu);text-align:center;background:#f4f5fb;padding:10px;border-radius:10px}"+
+".sh{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100vh}aside{background:#1e1b4b;color:#fff;padding:22px 14px;display:flex;flex-direction:column;gap:20px;position:sticky;top:0;height:100vh}aside nav{display:grid;gap:4px}aside nav div{padding:12px;border-radius:11px;color:#c7c9f5}aside nav .on{background:#4f46e5;color:#fff;font-weight:700}.lgo{margin-top:auto;background:rgba(255,255,255,.1);color:#fff;padding:12px;border-radius:11px;font-weight:600}.mn{padding:24px 28px 90px;display:grid;gap:18px;max-width:1200px;width:100%}.th{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.th h1{font-size:26px}.g4{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px}.c{background:#fff;border:1px solid var(--ln);border-radius:18px;padding:20px;box-shadow:0 8px 24px rgba(50,50,120,.06);min-width:0}.c small{color:var(--mu)}.c .n{font:800 28px 'Bricolage Grotesque'}.fr{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;align-items:end}.av{width:36px;height:36px;border-radius:50%;background:#e0e2ff;color:#4338ca;display:inline-grid;place-items:center;font-weight:800;margin-right:10px;vertical-align:middle}.pill{padding:4px 10px;border-radius:99px;font-size:12px;font-weight:700;background:#e6f7ee;color:#15803d}.pill.w{background:#fff4dc;color:#b45309}.pill.b{background:#fdecee;color:#c0283a}.mb{display:inline-block;width:70px;height:7px;border-radius:7px;background:#e8e9f6;vertical-align:middle;margin-right:8px;overflow:hidden}.mb i{display:block;height:100%;background:#4f46e5}"+
+"@media(max-width:860px){.lw{grid-template-columns:1fr}.lp{padding:28px 22px}.lp ul,.lp .ft{display:none}.sh{display:block}aside{position:static;height:auto;flex-direction:row;align-items:center;padding:12px 14px}aside nav{display:none}.lgo{margin:0 0 0 auto}.mn{padding:18px 14px 90px}}";
+function student(){
+ var D=ld("sm_d3",[{id:101,n:"Anita Kumari",c:"B.Tech CSE",m:86},{id:102,n:"Ravi Teja",c:"B.Tech IT",m:72},{id:103,n:"Meena Reddy",c:"BCA",m:91},{id:104,n:"Suresh Babu",c:"MCA",m:64},{id:105,n:"Lakshmi Devi",c:"B.Tech ECE",m:48}]),ed=0;
+ function login(){q("#app").innerHTML='<div class="lw"><div class="lp"><div class="lo"><i>SM</i>EduAdmin</div><div><h1>Manage every student record in one place.</h1><ul><li>✅ Add, edit and remove student records</li><li>✅ Automatic grades from marks</li><li>✅ Instant search by name or course</li></ul></div><small class="ft">© 2026 EduAdmin · Student Management System</small></div><div class="rp"><div class="fb"><div><h2>Welcome back</h2><p style="color:var(--mu)">Sign in to your admin account</p></div><div class="er" id="er"></div><div><label>Username</label><input id="u" placeholder="Enter username" autocomplete="username"></div><div><label>Password</label><div class="pw"><input id="p" type="password" placeholder="Enter password" autocomplete="current-password"><button id="sh" type="button">Show</button></div></div><div class="rm"><label><input type="checkbox" checked> Remember me</label><span style="color:var(--ac);font-weight:600">Forgot password?</span></div><button class="pb" id="go">Sign in</button><div class="hn">Demo access: <b>admin</b> / <b>admin123</b></div></div></div></div>';
+  function t(){var e=q("#er");if(q("#u").value==="admin"&&q("#p").value==="admin123"){toast("Welcome back, Admin");main()}else{e.style.display="block";e.textContent="Incorrect username or password. Please try again."}}
+  q("#go").onclick=t;q("#p").onkeydown=function(e){if(e.key==="Enter")t()};q("#sh").onclick=function(){var p=q("#p");p.type=p.type==="password"?"text":"password";this.textContent=p.type==="password"?"Show":"Hide"}}
+ function main(){q("#app").innerHTML='<div class="sh"><aside><div class="lo"><i>SM</i>EduAdmin</div><nav><div class="on">👥 Students</div><div>📚 Courses</div><div>📅 Exams</div><div>📈 Reports</div></nav><button class="lgo" id="lo">Logout</button></aside><div class="mn"><div class="th"><div><h1>Student records</h1><p style="color:var(--mu)">Add, edit, search and delete students.</p></div></div><div class="g4" id="st"></div><div class="c"><h3 id="ft" style="margin-bottom:12px">Add new student</h3><div class="fr"><div><small>Student name</small><input id="n" placeholder="Full name"></div><div><small>Course</small><input id="c" placeholder="e.g. B.Tech CSE"></div><div><small>Marks (0-100)</small><input id="m" type="number" min="0" max="100"></div><button class="pb" id="sv">Add student</button></div></div><div class="c"><div class="th" style="margin-bottom:12px"><h3>All students</h3><input id="s" placeholder="Search by name or course" style="max-width:280px"></div><div class="tw"><table><thead><tr><th>ID</th><th>Student</th><th>Course</th><th>Marks</th><th>Grade</th><th></th></tr></thead><tbody id="tb"></tbody></table></div></div></div></div>';
+  function gr(m){return m>=85?["A","pill"]:m>=70?["B","pill"]:m>=50?["C","pill w"]:["F","pill b"]}
+  function draw(){sv("sm_d3",D);var f=q("#s").value.toLowerCase(),L=D.filter(function(x){return(x.n+" "+x.c).toLowerCase().indexOf(f)>-1}),av=D.length?Math.round(D.reduce(function(s,x){return s+x.m},0)/D.length):0,tp=D.slice().sort(function(a,b){return b.m-a.m})[0],ps=D.filter(function(x){return x.m>=50}).length;
+   q("#st").innerHTML='<div class="c"><small>Total students</small><div class="n">'+D.length+'</div></div><div class="c"><small>Average marks</small><div class="n">'+av+'</div></div><div class="c"><small>Pass rate</small><div class="n">'+(D.length?Math.round(ps/D.length*100):0)+'%</div></div><div class="c"><small>Topper</small><div class="n" style="font-size:20px;padding:6px 0">'+(tp?esc(tp.n):"-")+'</div></div>';
+   q("#tb").innerHTML=L.map(function(x){var g=gr(x.m);return '<tr><td>#'+x.id+'</td><td><span class="av">'+esc(x.n[0])+'</span><b>'+esc(x.n)+'</b></td><td>'+esc(x.c)+'</td><td><span class="mb"><i style="width:'+x.m+'%"></i></span>'+x.m+'</td><td><span class="'+g[1]+'">'+g[0]+'</span></td><td><button class="pb l s" data-e="'+x.id+'">Edit</button> <button class="pb d s" data-d="'+x.id+'">Delete</button></td></tr>'}).join("")||'<tr><td colspan="6" style="color:var(--mu)">No students found.</td></tr>'}
+  q("#sv").onclick=function(){var n=q("#n").value.trim(),c=q("#c").value.trim(),m=parseInt(q("#m").value,10);if(!n||!c||isNaN(m)||m<0||m>100){toast("Fill all fields (marks 0-100)");return}
+   if(ed){D.forEach(function(x){if(x.id===ed){x.n=n;x.c=c;x.m=m}});ed=0;q("#sv").textContent="Add student";q("#ft").textContent="Add new student";toast("Changes saved")}else{D.push({id:D.reduce(function(s,x){return Math.max(s,x.id)},100)+1,n:n,c:c,m:m});toast("Student added")}
+   q("#n").value=q("#c").value=q("#m").value="";draw()};
+  q("#s").oninput=draw;q("#lo").onclick=function(){toast("Logged out");login()};
+  q("#tb").onclick=function(e){var t=e.target.dataset;if(t.d){D=D.filter(function(x){return x.id!=t.d});toast("Student deleted");draw()}if(t.e){var x=D.filter(function(y){return y.id==t.e})[0];ed=x.id;q("#n").value=x.n;q("#c").value=x.c;q("#m").value=x.m;q("#sv").textContent="Save changes";q("#ft").textContent="Edit student #"+x.id;window.scrollTo(0,0);q("#n").focus()}};
+  draw()}
+ login();
 }
 
-
-/* ===== FLAGSHIP PROJECT: CAMPUSCONNECT ===== */
-function openCampusConnect(){
-  var win=window.open("","_blank");
-  if(!win){alert("Please allow pop-ups for this site to open the full project in a new tab.");return;}
-  var page = `<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CampusConnect | College Management Portal</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#f5f7fb;--panel:#fff;--ink:#17233c;--muted:#77839a;--line:#e8edf5;--primary:#635bff;--soft:#efeeff;--green:#16a879;--orange:#f59e0b;--red:#ef5b68;--shadow:0 12px 35px rgba(35,48,82,.07)}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px 'DM Sans',sans-serif}button,input,select{font:inherit}button{cursor:pointer;transition:.2s}button:hover{transform:translateY(-2px);filter:brightness(1.04);box-shadow:0 8px 20px #635bff25}button:active{transform:scale(.98)}
-.layout{min-height:100vh;display:grid;grid-template-columns:250px 1fr}.side{background:#171b35;color:#fff;padding:26px 17px;display:flex;flex-direction:column;gap:25px}.brand{font:800 21px Manrope;display:flex;gap:10px;align-items:center;padding:0 10px}.brand i{font-style:normal;background:linear-gradient(135deg,#817aff,#40c7d9);padding:9px;border-radius:12px}.school{font-size:11px;color:#9ba5c5;padding:0 12px;margin-top:-18px}.navlabel{font-size:10px;letter-spacing:1.4px;color:#7983a7;padding:0 12px;margin:10px 0 4px}.nav button{width:100%;border:0;background:transparent;color:#b9c1dc;text-align:left;padding:12px;border-radius:11px;margin:2px 0;display:flex;gap:12px;align-items:center}.nav button.active,.nav button:hover{background:#2c3155;color:#fff}.nav button.active{box-shadow:inset 3px 0 #8b83ff}.sidebottom{margin-top:auto;background:#242a4b;padding:15px;border-radius:14px;color:#c5cbea;font-size:12px}.sidebottom b{display:block;color:#fff;margin-bottom:5px}
-.main{min-width:0}.top{height:76px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 34px;position:sticky;top:0;z-index:5}.crumb{color:var(--muted)}.topright{display:flex;align-items:center;gap:15px}.avatar{width:38px;height:38px;border-radius:50%;background:#e8e6ff;color:#5148d9;display:grid;place-items:center;font-weight:800}.top small{color:var(--muted)}.content{padding:30px 34px;max-width:1500px;margin:auto}.welcome{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:25px}.welcome h1{font:800 27px Manrope;margin:0 0 7px}.muted{color:var(--muted)}.welcome p{margin:0}.btn{border:0;background:var(--primary);color:white;border-radius:10px;padding:11px 16px;font-weight:700}.btn.light{background:var(--soft);color:var(--primary)}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:17px;margin-bottom:20px}.stat,.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow)}.stathead{display:flex;justify-content:space-between;color:var(--muted);font-weight:600}.ico{width:38px;height:38px;border-radius:12px;background:var(--soft);color:var(--primary);display:grid;place-items:center;font-size:18px}.num{font:800 27px Manrope;margin:12px 0 3px}.delta{font-size:12px;color:var(--green)}.columns{display:grid;grid-template-columns:1.5fr 1fr;gap:18px}.panel h3{font:700 16px Manrope;margin:0}.panelhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.chart{height:190px;display:flex;align-items:end;gap:12px;padding:12px 4px 0;border-bottom:1px solid var(--line)}.barcol{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;justify-content:end}.barcol i{display:block;width:min(30px,75%);border-radius:7px 7px 2px 2px;background:linear-gradient(180deg,#928cff,#635bff);min-height:8px}.barcol span{font-size:11px;color:var(--muted)}.activity{display:grid;gap:15px}.activityrow{display:flex;gap:12px;align-items:center}.activityrow .dot{width:36px;height:36px;border-radius:11px;background:#effaf6;display:grid;place-items:center}.activityrow div:nth-child(2){flex:1}.activityrow b{display:block;font-size:13px}.activityrow small{color:var(--muted)}.activityrow time{color:var(--muted);font-size:11px}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:580px}th,td{text-align:left;padding:14px 10px;border-bottom:1px solid var(--line)}th{font-size:11px;text-transform:uppercase;letter-spacing:.7px;color:var(--muted)}td{font-size:13px}.pill{display:inline-block;padding:5px 9px;border-radius:99px;background:#eaf8f1;color:#16845f;font-size:11px;font-weight:700}.pill.warn{background:#fff5e4;color:#b77913}.pill.bad{background:#fff0f1;color:#d64c5a}.search{border:1px solid var(--line);border-radius:9px;padding:10px 12px;outline:none;max-width:250px}.search:focus{border-color:var(--primary);box-shadow:0 0 0 3px #635bff19}.toolbar{display:flex;gap:10px;flex-wrap:wrap}.formgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.field label{display:block;font-weight:600;margin-bottom:6px}.field input,.field select{width:100%;padding:11px;border:1px solid var(--line);border-radius:9px;background:white}.field.full{grid-column:1/-1}.empty{padding:35px;text-align:center;color:var(--muted)}.notice{padding:14px;border-radius:12px;background:#f2f1ff;color:#5148d9;margin-bottom:16px}.schedule{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.slot{padding:13px;border:1px solid var(--line);border-radius:12px;background:#fff}.slot b{display:block;margin:8px 0}.slot small{color:var(--muted)}.progress{height:8px;background:#edf0f6;border-radius:20px;overflow:hidden;margin-top:8px}.progress i{display:block;height:100%;background:var(--primary);border-radius:20px}.toast{position:fixed;right:24px;bottom:24px;background:#18213b;color:#fff;padding:13px 18px;border-radius:11px;box-shadow:var(--shadow);opacity:0;transform:translateY(12px);transition:.25s;z-index:20}.toast.show{opacity:1;transform:translateY(0)}
-@media(max-width:1000px){.layout{grid-template-columns:205px 1fr}.stats{grid-template-columns:repeat(2,1fr)}.columns{grid-template-columns:1fr}.schedule{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:680px){.layout{display:block}.side{padding:12px;position:sticky;top:0;z-index:10;gap:8px}.brand{padding:3px 8px}.school,.navlabel,.sidebottom{display:none}.nav{display:flex;overflow:auto;gap:4px}.nav button{white-space:nowrap;width:auto;padding:9px;font-size:12px}.top{height:58px;padding:0 16px}.content{padding:22px 15px}.welcome{align-items:flex-start;flex-direction:column}.stats{gap:10px}.stat{padding:14px}.num{font-size:22px}.schedule{grid-template-columns:repeat(2,1fr)}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}}
-</style></head><body>
-<div class="layout"><aside class="side"><div class="brand"><i>CC</i> CampusConnect</div><div class="school">GREENFIELD INSTITUTE OF TECHNOLOGY</div>
-<div class="nav"><div class="navlabel">WORKSPACE</div>
-<button class="active" data-page="dashboard">▦ &nbsp; Dashboard</button><button data-page="students">♙ &nbsp; Students</button><button data-page="attendance">◷ &nbsp; Attendance</button><button data-page="assignments">▤ &nbsp; Assignments</button><button data-page="fees">₹ &nbsp; Fee management</button><button data-page="timetable">▦ &nbsp; Timetable</button><button data-page="reports">▥ &nbsp; Reports</button><div class="navlabel">ACCOUNT</div><button data-page="profile">⚙ &nbsp; Profile & settings</button></div>
-<div class="sidebottom"><b>Academic year 2026–27</b>Semester 5 · Computer Science<br><span style="color:#8f9abd">Demo environment · Sample records</span></div></aside>
-<div class="main"><header class="top"><div><b id="topTitle">Dashboard</b> <span class="crumb"> / Campus portal</span></div><div class="topright"><small>Friday, 27 November 2026</small><div class="avatar">AS</div><div><b style="display:block">Aarav Sharma</b><small>Student account</small></div></div></header><main class="content" id="view"></main></div></div><div class="toast" id="toast"></div>
-<script>
-const initialStudents=[{id:'STU202601',name:'Aarav Sharma',course:'B.Tech CSE',year:'3rd Year',email:'aarav@greenfield.edu',status:'Active',attendance:92},{id:'STU202602',name:'Diya Reddy',course:'B.Tech CSE',year:'3rd Year',email:'diya@greenfield.edu',status:'Active',attendance:88},{id:'STU202603',name:'Kabir Mehta',course:'B.Tech IT',year:'2nd Year',email:'kabir@greenfield.edu',status:'Active',attendance:76},{id:'STU202604',name:'Ananya Rao',course:'BCA',year:'2nd Year',email:'ananya@greenfield.edu',status:'Active',attendance:95},{id:'STU202605',name:'Ishaan Patel',course:'B.Tech CSE',year:'1st Year',email:'ishaan@greenfield.edu',status:'Pending',attendance:68}];
-let students=JSON.parse(localStorage.getItem('cc_students')||'null')||initialStudents;
-let assignments=[{title:'Database Normalization Case Study',subject:'DBMS',due:'2026-12-02',status:'In progress'},{title:'Machine Learning Model Report',subject:'AI & ML',due:'2026-12-05',status:'Not started'},{title:'Operating Systems Lab',subject:'OS',due:'2026-11-30',status:'Submitted'},{title:'Computer Networks Assignment',subject:'CN',due:'2026-12-08',status:'Not started'}];
-let attendance=[{date:'27 Nov 2026',subject:'Database Management',time:'09:00 AM',status:'Present'},{date:'26 Nov 2026',subject:'Machine Learning',time:'11:00 AM',status:'Present'},{date:'25 Nov 2026',subject:'Operating Systems',time:'10:00 AM',status:'Absent'},{date:'24 Nov 2026',subject:'Computer Networks',time:'02:00 PM',status:'Present'},{date:'23 Nov 2026',subject:'Software Engineering',time:'12:00 PM',status:'Present'}];
-const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function toast(t){let x=$('#toast');x.textContent=t;x.classList.add('show');setTimeout(()=>x.classList.remove('show'),2300)}
-function persist(){localStorage.setItem('cc_students',JSON.stringify(students))}
-function page(name){document.querySelectorAll('.nav button[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===name));$('#topTitle').textContent=({dashboard:'Dashboard',students:'Student directory',attendance:'Attendance overview',assignments:'Assignments',fees:'Fee management',timetable:'Class timetable',reports:'Academic reports',profile:'Profile & settings'})[name];({dashboard,students:studentsPage,attendance:attendancePage,assignments:assignmentsPage,fees:feesPage,timetable:timetablePage,reports:reportsPage,profile:profilePage})[name]()}
-document.querySelector('.nav').addEventListener('click',e=>{let b=e.target.closest('[data-page]');if(b)page(b.dataset.page)});
-function dashboard(){let avg=Math.round(students.reduce((a,s)=>a+s.attendance,0)/students.length);$('#view').innerHTML=\`
-<div class="welcome"><div><h1>Good morning, Aarav 👋</h1><p class="muted">Here's what's happening with your academics today.</p></div><button class="btn" onclick="page('assignments')">View assignments →</button></div>
-<div class="stats"><div class="stat"><div class="stathead">Total students <span class="ico">♙</span></div><div class="num">\${students.length.toString().padStart(2,'0')}</div><div class="delta">↑ 8.2% <span class="muted">vs last semester</span></div></div><div class="stat"><div class="stathead">Average attendance <span class="ico">◷</span></div><div class="num">\${avg}%</div><div class="delta">↑ 2.4% <span class="muted">this month</span></div></div><div class="stat"><div class="stathead">Pending assignments <span class="ico">▤</span></div><div class="num">\${assignments.filter(a=>a.status!=='Submitted').length}</div><div class="delta" style="color:var(--orange)">2 due this week</div></div><div class="stat"><div class="stathead">Fee balance <span class="ico">₹</span></div><div class="num">₹8,500</div><div class="delta">Due 10 Dec 2026</div></div></div>
-<div class="columns"><section class="panel"><div class="panelhead"><h3>Attendance analytics</h3><span class="pill">This semester</span></div><div class="chart">\${[['Jul',68],['Aug',78],['Sep',74],['Oct',88],['Nov',92],['Dec',85]].map(x=>'<div class="barcol"><i style="height:'+x[1]+'%"></i><span>'+x[0]+'</span></div>').join('')}</div><p class="muted">Monthly attendance percentage · Sample academic data</p></section>
-<section class="panel"><div class="panelhead"><h3>Recent activity</h3><span class="muted">Latest</span></div><div class="activity"><div class="activityrow"><div class="dot">✓</div><div><b>Assignment submitted</b><small>Operating Systems Lab</small></div><time>10:42 AM</time></div><div class="activityrow"><div class="dot">₹</div><div><b>Fee reminder generated</b><small>Semester 5 tuition fee</small></div><time>Yesterday</time></div><div class="activityrow"><div class="dot">▤</div><div><b>New assignment posted</b><small>Database Normalization</small></div><time>2 days</time></div><div class="activityrow"><div class="dot">◷</div><div><b>Attendance updated</b><small>Machine Learning</small></div><time>2 days</time></div></div></section></div>
-<section class="panel" style="margin-top:18px"><div class="panelhead"><h3>Student directory preview</h3><button class="btn light" onclick="page('students')">View all students →</button></div>\${studentTable(students.slice(0,4))}</section>\`}
-function studentTable(list){return '<div class="tablewrap"><table><thead><tr><th>Student ID</th><th>Name</th><th>Course</th><th>Year</th><th>Attendance</th><th>Status</th></tr></thead><tbody>'+list.map(s=>'<tr><td>'+esc(s.id)+'</td><td><b>'+esc(s.name)+'</b><br><small class="muted">'+esc(s.email)+'</small></td><td>'+esc(s.course)+'</td><td>'+esc(s.year)+'</td><td>'+s.attendance+'%</td><td><span class="pill '+(s.status==='Pending'?'warn':'')+'">'+s.status+'</span></td></tr>').join('')+'</tbody></table></div>'}
-function studentsPage(){$('#view').innerHTML='<div class="welcome"><div><h1>Student directory</h1><p class="muted">Manage student profiles and academic information.</p></div><button class="btn" id="addStudent">＋ Add student</button></div><section class="panel"><div class="panelhead"><h3>All students ('+students.length+')</h3><input class="search" id="studentSearch" placeholder="Search name, ID or course..."></div><div id="studentRows">'+studentTable(students)+'</div></section>';
-$('#studentSearch').oninput=e=>{let q=e.target.value.toLowerCase();$('#studentRows').innerHTML=studentTable(students.filter(s=>(s.name+s.id+s.course).toLowerCase().includes(q)))};
-$('#addStudent').onclick=()=>{let name=prompt('Enter student full name');if(!name||!name.trim())return;let course=prompt('Enter course (e.g. B.Tech CSE)','B.Tech CSE')||'B.Tech CSE';students.push({id:'STU'+Date.now().toString().slice(-6),name:name.trim(),course,year:'1st Year',email:name.toLowerCase().replace(/\\s+/g,'.')+'@greenfield.edu',status:'Active',attendance:100});persist();studentsPage();toast('Student record added successfully')}}
-function attendancePage(){$('#view').innerHTML='<div class="welcome"><div><h1>Attendance overview</h1><p class="muted">Track your class participation and attendance history.</p></div><span class="pill">Semester 5 · 2026–27</span></div><div class="stats"><div class="stat"><div class="stathead">Overall attendance</div><div class="num">92%</div><div class="delta">Above 75% requirement</div></div><div class="stat"><div class="stathead">Classes attended</div><div class="num">46</div><div class="muted">Out of 50 classes</div></div><div class="stat"><div class="stathead">Absent</div><div class="num">04</div><div class="muted">Across all subjects</div></div><div class="stat"><div class="stathead">On track</div><div class="num">5/5</div><div class="delta">All subjects eligible</div></div></div><section class="panel"><div class="panelhead"><h3>Recent attendance records</h3><span class="muted">November 2026</span></div><div class="tablewrap"><table><thead><tr><th>Date</th><th>Subject</th><th>Class time</th><th>Status</th></tr></thead><tbody>'+attendance.map(a=>'<tr><td>'+a.date+'</td><td><b>'+a.subject+'</b></td><td>'+a.time+'</td><td><span class="pill '+(a.status==='Absent'?'bad':'')+'">'+a.status+'</span></td></tr>').join('')+'</tbody></table></div></section>'}
-function assignmentsPage(){$('#view').innerHTML='<div class="welcome"><div><h1>Assignments</h1><p class="muted">Stay on top of coursework and submission deadlines.</p></div><button class="btn" id="newAssignment">＋ Create assignment</button></div><section class="panel"><div class="panelhead"><h3>Coursework tracker</h3><span class="muted">'+assignments.length+' assignments</span></div><div class="tablewrap"><table><thead><tr><th>Assignment</th><th>Subject</th><th>Due date</th><th>Status</th><th>Action</th></tr></thead><tbody>'+assignments.map((a,i)=>'<tr><td><b>'+esc(a.title)+'</b></td><td>'+esc(a.subject)+'</td><td>'+a.due+'</td><td><span class="pill '+(a.status==='Submitted'?'':'warn')+'">'+a.status+'</span></td><td>'+(a.status==='Submitted'?'—':'<button class="btn light" data-submit="'+i+'">Mark submitted</button>')+'</td></tr>').join('')+'</tbody></table></div></section>';
-$('#view').onclick=e=>{let i=e.target.dataset.submit;if(i!==undefined){assignments[i].status='Submitted';assignmentsPage();toast('Assignment marked as submitted')}};
-$('#newAssignment').onclick=()=>{let title=prompt('Assignment title');if(!title)return;let subject=prompt('Subject','Computer Science')||'General';let due=prompt('Due date (YYYY-MM-DD)','2026-12-15')||'2026-12-15';assignments.push({title,subject,due,status:'Not started'});assignmentsPage();toast('Assignment created')}}
-function feesPage(){$('#view').innerHTML='<div class="welcome"><div><h1>Fee management</h1><p class="muted">View semester fee details and payment status.</p></div><button class="btn" onclick="toast(\\'Payment gateway is not connected in this demo\\')">Pay outstanding balance</button></div><div class="stats"><div class="stat"><div class="stathead">Total semester fee</div><div class="num">₹48,500</div><div class="muted">Academic year 2026–27</div></div><div class="stat"><div class="stathead">Amount paid</div><div class="num">₹40,000</div><div class="delta">82% completed</div></div><div class="stat"><div class="stathead">Outstanding</div><div class="num">₹8,500</div><div style="color:var(--orange)">Due 10 December 2026</div></div><div class="stat"><div class="stathead">Scholarship</div><div class="num">₹5,000</div><div class="muted">Merit scholarship credited</div></div></div><section class="panel"><div class="panelhead"><h3>Payment history</h3><span class="pill">Account up to date</span></div><div class="tablewrap"><table><thead><tr><th>Transaction ID</th><th>Description</th><th>Date</th><th>Amount</th><th>Status</th></tr></thead><tbody><tr><td>TXN-2026-0412</td><td>Semester 5 · Installment 1</td><td>12 Aug 2026</td><td>₹25,000</td><td><span class="pill">Paid</span></td></tr><tr><td>TXN-2026-0528</td><td>Semester 5 · Installment 2</td><td>28 Sep 2026</td><td>₹15,000</td><td><span class="pill">Paid</span></td></tr><tr><td>INV-2026-0610</td><td>Semester 5 · Final installment</td><td>Due 10 Dec 2026</td><td>₹8,500</td><td><span class="pill warn">Pending</span></td></tr></tbody></table></div></section>'}
-function timetablePage(){let days=['Monday','Tuesday','Wednesday','Thursday','Friday'];let slots=[['DBMS','09:00','Room 204'],['Machine Learning','11:00','Lab 3'],['Operating Systems','12:30','Room 108'],['Computer Networks','14:00','Room 302'],['Software Engineering','15:00','Room 210']];$('#view').innerHTML='<div class="welcome"><div><h1>Class timetable</h1><p class="muted">Your weekly lecture and laboratory schedule.</p></div><span class="pill">Semester 5</span></div><div class="schedule">'+days.map((d,i)=>'<div class="slot"><small>'+d+'</small><b>'+slots[i][0]+'</b><small>'+slots[i][1]+' AM · '+slots[i][2]+'</small><div class="progress"><i style="width:'+(70+i*5)+'%"></i></div></div>').join('')+'</div><section class="panel" style="margin-top:18px"><h3 style="margin-bottom:15px">Important academic dates</h3><div class="activity"><div class="activityrow"><div class="dot">📘</div><div><b>Internal assessment – 2</b><small>All core subjects</small></div><time>07 Dec 2026</time></div><div class="activityrow"><div class="dot">🧪</div><div><b>Project review</b><small>Final year project presentations</small></div><time>14 Dec 2026</time></div><div class="activityrow"><div class="dot">🎓</div><div><b>Semester examinations</b><small>End semester examination window</small></div><time>04 Jan 2027</time></div></div></section>'}
-function reportsPage(){$('#view').innerHTML='<div class="welcome"><div><h1>Academic reports</h1><p class="muted">A consolidated view of academic performance.</p></div><button class="btn" onclick="window.print()">Print report</button></div><div class="columns"><section class="panel"><h3>Performance summary</h3><div class="num" style="margin-top:20px">8.6 <small class="muted" style="font:400 13px DM Sans">CGPA</small></div><p class="muted">Current cumulative grade point average</p><div class="progress"><i style="width:86%"></i></div><hr style="border:0;border-top:1px solid var(--line);margin:22px 0"><div class="stathead">Attendance score <b>92%</b></div><div class="progress"><i style="width:92%"></i></div><div class="stathead" style="margin-top:18px">Assignment completion <b>75%</b></div><div class="progress"><i style="width:75%"></i></div></section><section class="panel"><h3>Semester overview</h3><div class="activity" style="margin-top:20px"><div class="activityrow"><div class="dot">A</div><div><b>Semester 1</b><small>CGPA 8.1</small></div><span class="pill">Complete</span></div><div class="activityrow"><div class="dot">B</div><div><b>Semester 2</b><small>CGPA 8.3</small></div><span class="pill">Complete</span></div><div class="activityrow"><div class="dot">C</div><div><b>Semester 3</b><small>CGPA 8.5</small></div><span class="pill">Complete</span></div><div class="activityrow"><div class="dot">D</div><div><b>Semester 4</b><small>CGPA 8.6</small></div><span class="pill">Complete</span></div></div></section></div>'}
-function profilePage(){$('#view').innerHTML='<div class="welcome"><div><h1>Profile & settings</h1><p class="muted">Manage your student account information.</p></div><span class="pill">Verified student</span></div><section class="panel"><div class="panelhead"><h3>Personal information</h3><span class="muted">Student profile</span></div><div class="formgrid"><div class="field"><label>Full name</label><input value="Aarav Sharma"></div><div class="field"><label>Student ID</label><input value="STU202601" disabled></div><div class="field"><label>Email address</label><input value="aarav@greenfield.edu"></div><div class="field"><label>Course</label><input value="B.Tech Computer Science"></div><div class="field"><label>Academic year</label><input value="3rd Year · Semester 5"></div><div class="field"><label>Department</label><input value="Computer Science & Engineering"></div></div><button class="btn" style="margin-top:18px" onclick="toast(&quot;Profile changes saved in demo&quot;)">Save changes</button></section><div class="notice" style="margin-top:18px">🔒 This is a portfolio demonstration. Authentication, email delivery and institutional services are simulated.</div>'}
-page('dashboard');
-<\/script></body></html>`;
-  win.document.open();win.document.write(page);win.document.close();
+/* ================= 4. URBANKART (online store) ================= */
+var SH_CSS=":root{--ac:#f97316;--ln:#ece7e1;--mu:#7a7168;--ink:#1f1a17}body{background:#fffaf5;color:var(--ink)}"+
+".an{background:#1f1a17;color:#fff;text-align:center;padding:8px 12px;font-size:13px}.nb{background:#fff;border-bottom:1px solid var(--ln);position:sticky;top:0;z-index:30}.ni{max-width:1150px;margin:0 auto;padding:12px 18px;display:flex;gap:14px;align-items:center}.lg{font:800 24px 'Bricolage Grotesque';white-space:nowrap}.lg span{color:var(--ac)}.ni input{flex:1;min-width:0;border-radius:99px;background:#f6f1ec;border-color:transparent;padding:11px 18px}.ib{position:relative;background:#f6f1ec;border-radius:50%;width:44px;height:44px;font-size:19px;flex:none}.ib b{position:absolute;top:-4px;right:-4px;background:var(--ac);color:#fff;border-radius:99px;font-size:11px;padding:1px 6px}"+
+".w{max-width:1150px;margin:0 auto;padding:0 18px}.hr{margin:20px auto;border-radius:26px;background:linear-gradient(120deg,#fb923c,#f43f5e 60%,#a855f7);color:#fff;padding:44px 36px;display:flex;justify-content:space-between;align-items:center;gap:20px;overflow:hidden}.hr h1{font-size:clamp(2rem,5vw,3.4rem);margin-bottom:10px}.hr p{opacity:.92;margin-bottom:20px;max-width:34ch}.hr .big{font-size:clamp(4rem,12vw,8rem);line-height:1}.cta{background:#fff;color:#1f1a17;font-weight:700;padding:13px 26px;border-radius:99px}.cs{display:flex;gap:10px;overflow-x:auto;padding:6px 0 14px}.cs button{white-space:nowrap;padding:9px 20px;border-radius:99px;background:#fff;border:1px solid var(--ln);font-weight:600}.cs .on{background:var(--ink);color:#fff;border-color:var(--ink)}.hd{display:flex;justify-content:space-between;align-items:baseline;margin:10px 0 14px}.hd h2{font-size:26px}.pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px;padding-bottom:50px}"+
+".pr{background:#fff;border:1px solid var(--ln);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}.pr:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(120,60,10,.12)}.im{height:170px;display:grid;place-items:center;font-size:72px;position:relative}.bd{position:absolute;left:12px;top:12px;background:#f43f5e;color:#fff;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px}.hs{position:absolute;right:10px;top:10px;background:#fff;border-radius:50%;width:36px;height:36px;font-size:17px}.pi{padding:14px 16px 16px;display:flex;flex-direction:column;gap:5px;flex:1}.pi small{color:var(--mu)}.st{color:#f59e0b;font-size:13px}.pc{display:flex;gap:8px;align-items:baseline}.pc b{font-size:19px}.pc s{color:var(--mu);font-size:13px}.ad{margin-top:auto;background:var(--ink);color:#fff;font-weight:700;padding:11px;border-radius:12px}.ad:hover{background:var(--ac)}"+
+".sh{position:fixed;inset:0;background:rgba(20,10,0,.55);z-index:60;display:none}.sh.o,.dr.o{display:block}.dr{position:fixed;top:0;right:0;bottom:0;width:min(100%,410px);background:#fff;z-index:70;padding:20px;display:none;overflow:auto}.dr.o{display:flex;flex-direction:column;gap:6px}.ci{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--ln)}.ce{font-size:34px;background:#f6f1ec;border-radius:12px;padding:6px 10px}.ci>div{flex:1}.qt{display:inline-flex;align-items:center;gap:10px;margin-top:4px}.qt button{width:28px;height:28px;border-radius:8px;background:#f6f1ec;font-weight:700}.tt{display:flex;justify-content:space-between;font-size:20px;font-weight:800;margin:14px 0}.ok{text-align:center;padding:60px 10px;display:grid;gap:12px;justify-items:center}@media(max-width:560px){.hr{padding:30px 22px}.hr .big{display:none}.pg{grid-template-columns:repeat(2,1fr);gap:12px}.im{height:130px;font-size:56px}}";
+function shop(){
+ var P=[["🎧","Wireless Headphones",1499,2499,4.6,"Audio","#fde68a,#fb923c"],["🎒","Travel Backpack",899,1499,4.4,"Bags","#bbf7d0,#34d399"],["⌚","Smart Watch",2299,3999,4.5,"Gadgets","#bfdbfe,#60a5fa"],["📚","Notebook Set",249,399,4.7,"Study","#fecdd3,#fb7185"],["🖱️","Wireless Mouse",599,999,4.3,"Gadgets","#ddd6fe,#a78bfa"],["💡","LED Desk Lamp",749,1199,4.5,"Study","#fef08a,#facc15"],["🔊","Bluetooth Speaker",1799,2999,4.6,"Audio","#fbcfe8,#f472b6"],["🧴","Steel Bottle",349,599,4.2,"Bags","#a7f3d0,#2dd4bf"]],
+ C=ld("sh_c3",{}),W=ld("sh_w3",{}),cat="All";
+ q("#app").innerHTML='<div class="an">🚚 Free delivery on orders above ₹999 · Use code STUDENT10</div><div class="nb"><div class="ni"><div class="lg">Urban<span>Kart</span></div><input id="s" placeholder="Search for products"><button class="ib" id="oc" aria-label="Cart">🛒<b id="cn">0</b></button></div></div><div class="w"><div class="hr"><div><h1>Big Student Sale</h1><p>Up to 40% off on gadgets, bags and study essentials.</p><button class="cta" id="sh2">Shop now</button></div><div class="big">🛍️</div></div><div class="cs" id="ct"></div><div class="hd"><h2 id="ht">Trending products</h2><small id="cc"></small></div><div class="pg" id="pg"></div></div><div class="sh" id="sh"></div><aside class="dr" id="dr"></aside>';
+ function grid(){var f=q("#s").value.toLowerCase(),n=0;q("#ct").innerHTML=["All","Audio","Bags","Gadgets","Study"].map(function(c){return '<button data-k="'+c+'" class="'+(c===cat?"on":"")+'">'+c+'</button>'}).join("");
+  q("#pg").innerHTML=P.map(function(p,i){if(!((cat==="All"||p[5]===cat)&&p[1].toLowerCase().indexOf(f)>-1))return"";n++;return '<div class="pr"><div class="im" style="background:linear-gradient(135deg,'+p[6]+')"><span class="bd">'+Math.round((1-p[2]/p[3])*100)+'% OFF</span><button class="hs" data-w="'+i+'" aria-label="Wishlist">'+(W[i]?"❤️":"🤍")+'</button>'+p[0]+'</div><div class="pi"><small>'+p[5]+'</small><b>'+p[1]+'</b><span class="st">★ '+p[4]+'</span><div class="pc"><b>₹'+p[2]+'</b><s>₹'+p[3]+'</s></div><button class="ad" data-a="'+i+'">Add to cart</button></div></div>'}).join("")||'<p style="color:var(--mu)">No products match your search.</p>';q("#cc").textContent=n+" items"}
+ function cart(m){sv("sh_c3",C);var ids=Object.keys(C).filter(function(i){return C[i]>0}),t=0,n=0;ids.forEach(function(i){t+=P[i][2]*C[i];n+=C[i]});q("#cn").textContent=n;if(m)return;
+  q("#dr").innerHTML='<div style="display:flex;justify-content:space-between;align-items:center"><h2>Your cart</h2><button data-x="1" style="background:#f6f1ec;border-radius:50%;width:38px;height:38px">✕</button></div>'+(ids.map(function(i){return '<div class="ci"><div class="ce">'+P[i][0]+'</div><div><b>'+P[i][1]+'</b><br><span class="qt"><button data-m="'+i+'">−</button><b>'+C[i]+'</b><button data-p="'+i+'">+</button></span></div><b>₹'+P[i][2]*C[i]+'</b></div>'}).join("")||'<p style="color:var(--mu);padding:30px 0;text-align:center">Your cart is empty. Add something you like.</p>')+(ids.length?'<div style="margin-top:auto"><div class="tt"><span>Total</span><span>₹'+t+'</span></div><button class="ad" style="width:100%;padding:14px" data-o="'+t+'">Place order</button></div>':"")}
+ function op(v){q("#dr").classList.toggle("o",v);q("#sh").classList.toggle("o",v)}
+ document.addEventListener("click",function(e){var b=e.target.closest("button,#sh");if(!b)return;var d=b.dataset;
+  if(d.k){cat=d.k;q("#ht").textContent=cat==="All"?"Trending products":cat;grid()}
+  if(d.a!=null){C[d.a]=(C[d.a]||0)+1;cart(1);toast(P[d.a][1]+" added to cart")}
+  if(d.w!=null){W[d.w]=!W[d.w];sv("sh_w3",W);grid()}
+  if(d.p!=null){C[d.p]++;cart()}if(d.m!=null){C[d.m]--;cart()}
+  if(b.id==="oc"){cart();op(1)}if(d.x||b.id==="sh")op(0);
+  if(b.id==="sh2")q("#pg").scrollIntoView({behavior:"smooth"});
+  if(d.o){C={};cart(1);q("#dr").innerHTML='<div class="ok"><div style="font-size:64px">✅</div><h2>Order placed!</h2><p style="color:var(--mu)">Order #UK'+Math.floor(10000+Math.random()*89999)+' · Total ₹'+d.o+'<br>Arriving in 3–5 days</p><button class="ad" data-x="1" style="padding:12px 24px">Continue shopping</button></div>'}});
+ q("#s").oninput=grid;grid();cart(1);
 }
 
+/* ================= 5. TRUTHLENS (fake news detector) ================= */
+var FN_CSS=":root{--ac:#22d3ee;--ln:#233156;--mu:#8fa0cc}body{background:#080e22;color:#e8eeff;background-image:radial-gradient(40rem 24rem at 80% -10%,rgba(34,211,238,.18),transparent 60%),radial-gradient(34rem 20rem at 0% 40%,rgba(139,92,246,.18),transparent 60%);background-repeat:no-repeat}"+
+".nb{border-bottom:1px solid var(--ln)}.ni{max-width:980px;margin:0 auto;padding:16px 18px;display:flex;justify-content:space-between;align-items:center}.lg{font:800 22px 'Bricolage Grotesque'}.lg span{color:var(--ac)}.ni small{color:var(--mu)}.w{max-width:980px;margin:0 auto;padding:0 18px 100px}.hr{padding:48px 0 28px}.hr h1{font-size:clamp(2.2rem,6vw,4rem);margin-bottom:12px}.hr p{color:var(--mu);max-width:50ch;font-size:17px}"+
+".c{background:#0f1833;border:1px solid var(--ln);border-radius:22px;padding:22px;margin-bottom:18px}textarea{background:#0a1229;border-color:var(--ln);color:#e8eeff;resize:vertical}.rw{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.pb{background:linear-gradient(90deg,#22d3ee,#8b5cf6);color:#06102a;font-weight:800;padding:12px 26px;border-radius:12px}.gh{background:transparent;color:#e8eeff;border:1px solid var(--ln);padding:12px 18px;border-radius:12px;font-weight:600}.gh:hover{border-color:var(--ac)}"+
+".rs{display:grid;grid-template-columns:190px minmax(0,1fr);gap:24px;align-items:center}.gg{width:170px;height:170px;border-radius:50%;display:grid;place-items:center;margin:auto}.gg div{width:128px;height:128px;border-radius:50%;background:#0f1833;display:grid;place-items:center;text-align:center;font:800 34px 'Bricolage Grotesque';line-height:1.1}.gg small{display:block;font:500 12px 'DM Sans';color:var(--mu)}.vd{font:800 30px 'Bricolage Grotesque'}.rs ul{padding:0;margin:12px 0 0;display:grid;gap:8px}.rs li{list-style:none;background:#0a1229;border-radius:10px;padding:10px 12px;border:1px solid var(--ln)}.hs{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--ln);align-items:center}.hs:last-child{border:0}.hs span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}.tp div{background:#0f1833;border:1px solid var(--ln);border-radius:18px;padding:18px}.tp b{display:block;margin:6px 0 4px}.tp p{color:var(--mu);font-size:14px}.pl{padding:4px 11px;border-radius:99px;font-size:12px;font-weight:700;white-space:nowrap}.pl.f{background:rgba(239,68,68,.18);color:#fca5a5}.pl.r{background:rgba(34,197,94,.18);color:#86efac}@media(max-width:620px){.rs{grid-template-columns:1fr}.hr{padding:32px 0 20px}}";
+function detect(){
+ var H=ld("fn_h3",[]);
+ q("#app").innerHTML='<div class="nb"><div class="ni"><div class="lg">Truth<span>Lens</span></div><small>AI news credibility checker</small></div></div><div class="w"><div class="hr"><h1>Is that news real?</h1><p>Paste any headline or article. TruthLens checks it for clickbait, pressure language and missing sources, then gives a credibility score.</p></div><div class="c"><textarea id="x" rows="6" placeholder="Paste a news headline or article here..."></textarea><div class="rw"><button class="pb" id="go">Analyze news</button><button class="gh" id="ex">Try a fake example</button><button class="gh" id="ex2">Try a real example</button></div></div><div class="c" id="out" style="display:none"></div><div class="c"><h3 style="margin-bottom:6px">Recent checks</h3><div id="hs"></div></div><h3 style="margin:26px 0 14px">How to spot fake news</h3><div class="tp"><div>🔎<b>Check the source</b><p>Real stories name an agency, official or study.</p></div><div>😱<b>Watch the emotion</b><p>Shock words and many exclamation marks are red flags.</p></div><div>🔗<b>Cross-check</b><p>Search the claim on two trusted news sites.</p></div></div></div>';
+ function hist(){sv("fn_h3",H);q("#hs").innerHTML=H.map(function(h){return '<div class="hs"><span>'+esc(h.t)+'…</span><span class="pl '+(h.f?"f":"r")+'">'+(h.f?"Likely fake":"Likely real")+' · '+h.s+'</span></div>'}).join("")||'<p style="color:var(--mu)">Your analyzed texts will appear here.</p>'}
+ q("#ex").onclick=function(){q("#x").value="SHOCKING!!! Doctors EXPOSED: this miracle cure is 100% guaranteed and THEY don't want you to know the secret. Share before it is deleted!"};
+ q("#ex2").onclick=function(){q("#x").value="The Ministry of Education said on Tuesday that the new exam schedule will be published next week, according to an official statement."};
+ q("#go").onclick=function(){var t=q("#x").value,o=q("#out");if(t.trim().length<15){toast("Paste at least one full sentence");return}
+  var s=10,why=[],hy=(t.match(/shocking|you won'?t believe|miracle|secret|exposed|100% (true|guaranteed)|they don'?t want you|viral|share before|breaking/gi)||[]).length;
+  if(hy){s+=Math.min(hy*15,45);why.push("🚩 Uses "+hy+" hype or clickbait phrase"+(hy>1?"s":""))}
+  var L=t.replace(/[^A-Za-z]/g,"");if(L.length>20&&t.replace(/[^A-Z]/g,"").length/L.length>.3){s+=25;why.push("🚩 Too many capital letters")}
+  if((t.match(/!/g)||[]).length>=2){s+=20;why.push("🚩 Several exclamation marks")}
+  if(/according to|reported by|official|study|university|ministry|police said|data from/i.test(t)){s-=25;why.push("✅ Mentions a source")}else why.push("🚩 No source mentioned");
+  s=Math.max(0,Math.min(100,s));var f=s>=50,col=f?"#ef4444":"#22c55e";
+  o.style.display="block";o.innerHTML='<div class="rs"><div class="gg" style="background:conic-gradient('+col+' '+s+'%,#1b2850 0)"><div><span>'+s+'<small>risk score</small></span></div></div><div><div class="vd" style="color:'+(f?"#fca5a5":"#86efac")+'">'+(f?"Likely fake":"Likely real")+'</div><p style="color:var(--mu)">Based on language, formatting and sources.</p><ul>'+why.map(function(x){return "<li>"+esc(x)+"</li>"}).join("")+"</ul></div></div>";
+  H.unshift({t:t.trim().slice(0,45),s:s,f:f});H=H.slice(0,5);hist();o.scrollIntoView({behavior:"smooth",block:"nearest"})};
+ hist();
+}
 
-/* ===== PROJECT LIST ===== */
+/* ===== OPEN A PROJECT IN A NEW TAB ===== */
+function openProject(p){
+ var html='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>'+p.title+'</title><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet"><style>'+BC+p.css+'</style></head><body><div id="app"></div><a class="get" href="'+ig+'" target="_blank" rel="noopener">Get this project</a><script>('+pre+')();('+p.run+')();<\/script></body></html>';
+ var url=URL.createObjectURL(new Blob([html],{type:"text/html"})),w=window.open(url,"_blank");
+ if(!w)location.href=url;
+}
 var PROJECTS=[
- {cat:"Full Stack Web Application",title:"CampusConnect – College Management Portal",stack:"HTML · CSS · JavaScript · Dashboard UI",short:"A complete college portal with student directory, attendance, assignments, fee management, timetable and academic reports.",grad:"linear-gradient(135deg,#171b35,#635bff)",icon:"CC",newWindow:true},
- {cat:"Python",title:"Expense Tracker",stack:"Python · Tkinter · SQLite",short:"Add expenses, see category totals and track your spending.",grad:"linear-gradient(135deg,#2b6cb0,#f59e0b)",icon:"Py",run:expense},
- {cat:"Java",title:"Student Management System",stack:"Java · Swing · JDBC · MySQL",short:"Admin login, add, edit, search and delete student records.",grad:"linear-gradient(135deg,#e5532d,#7c3aed)",icon:"Java",run:student},
- {cat:"Web Development",title:"Online Shopping Website",stack:"HTML · CSS · JavaScript · Node.js",short:"Browse products, build a cart and place an order.",grad:"linear-gradient(135deg,#0ea5a4,#2563eb)",icon:"WWW",run:shop},
- {cat:"AI & Machine Learning",title:"Fake News Detector",stack:"Python · scikit-learn · Flask",short:"Paste news text and get a real or fake prediction.",grad:"linear-gradient(135deg,#7c3aed,#ec4899)",icon:"AI",run:detect}
+ {cat:"Full Stack Web App",title:"CampusConnect – College Portal",stack:"HTML · CSS · JavaScript",short:"Dashboard, students, attendance, assignments, fees, timetable and reports.",grad:"linear-gradient(135deg,#10264a,#f2b705)",icon:"🏫",css:CC_CSS,run:campus},
+ {cat:"Python",title:"SpendWise – Expense Tracker",stack:"Python · Tkinter · SQLite",short:"Balance, income, spending chart and transaction history.",grad:"linear-gradient(135deg,#059669,#38bdf8)",icon:"💸",css:EX_CSS,run:expense},
+ {cat:"Java",title:"EduAdmin – Student Management",stack:"Java · Swing · JDBC · MySQL",short:"Admin sign-in, student records, grades and search.",grad:"linear-gradient(135deg,#4f46e5,#7c3aed)",icon:"🎓",css:SM_CSS,run:student},
+ {cat:"Web Development",title:"UrbanKart – Online Store",stack:"HTML · CSS · JavaScript · Node.js",short:"Sale banner, categories, wishlist, cart drawer and checkout.",grad:"linear-gradient(135deg,#fb923c,#f43f5e)",icon:"🛍️",css:SH_CSS,run:shop},
+ {cat:"AI & Machine Learning",title:"TruthLens – Fake News Detector",stack:"Python · scikit-learn · Flask",short:"Paste news text and get a risk score with clear reasons.",grad:"linear-gradient(135deg,#0891b2,#8b5cf6)",icon:"🔍",css:FN_CSS,run:detect}
 ];
-var dlg=$("#dlg");
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
 PROJECTS.forEach(function(p){
-  var c=el("button","card");c.type="button";
-  var t=el("div","thumb",p.icon);t.style.background=p.grad;
-  var b=el("div","body");
-  b.appendChild(el("span","tag",p.cat));b.appendChild(el("h3",null,p.title));
-  b.appendChild(el("p",null,p.short));b.appendChild(el("span","open","Open project"));
-  c.appendChild(t);c.appendChild(b);
-  c.onclick=function(){
-    if(p.newWindow){openCampusConnect();return;}
-    $("#dh").style.background=p.grad;$("#dt").textContent=p.title;$("#ds").textContent="Built with "+p.stack;
-    var a=$("#app");a.textContent="";a.onclick=null;p.run(a);dlg.showModal();a.scrollTop=0;
-  };
-  $("#grid").appendChild(c);
+ var c=el("button","card");c.type="button";
+ var t=el("div","thumb",p.icon);t.style.background=p.grad;t.appendChild(el("em",null,p.cat));
+ var b=el("div","body");b.appendChild(el("h3",null,p.title));b.appendChild(el("p",null,p.short));b.appendChild(el("small",null,p.stack));b.appendChild(el("span","open","Open project ↗"));
+ c.appendChild(t);c.appendChild(b);c.onclick=function(){openProject(p)};
+ document.getElementById("grid").appendChild(c);
 });
-$("#close").onclick=function(){dlg.close()};
-dlg.addEventListener("click",function(e){if(e.target===dlg)dlg.close()});
 </script>
 </body>
 </html>
